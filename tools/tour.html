@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>牛津高街十二景 · Oxford High Open</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--p:#edd3a3;--w:#fffaf0;--bd:#ffffff4a}
+body{margin:0;background:#11191b;color:var(--w);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden}
+#view,#fallback,body:after{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+#fallback{object-fit:contain}body:after{content:"";pointer-events:none;background:linear-gradient(#081215c9,transparent 25%,transparent 65%,#090e10d9 94%);z-index:1}
+header,footer,#menu,#busy{position:absolute;left:4vw;right:4vw;z-index:2}
+header{top:max(4vh,env(safe-area-inset-top));display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;gap:20px}header>div:last-child{pointer-events:auto}
+small,#index{letter-spacing:.21em;font:600 11px/1.4 'Segoe UI',sans-serif;color:var(--p)}
+#title{font:clamp(24px,3vw,48px)/1.15 Georgia,serif;margin:.22em 0;letter-spacing:-.03em;text-shadow:0 1px 6px #0008}
+#sub{font-size:14px;text-shadow:0 1px 3px #000}
+#nameZh{font-weight:600;color:var(--p);margin-right:1em}
+button{font:inherit;cursor:pointer;color:inherit;background:#12181975;backdrop-filter:blur(12px);border:1px solid var(--bd);padding:9px 16px;border-radius:3px}
+button:hover,button:focus-visible{background:#121819c7;border-color:var(--p)}
+button[aria-pressed=true]{color:#28251b;background:var(--p);border-color:var(--p)}
+#menu{bottom:max(8.4vh,66px)}
+#nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1180px;margin:9px auto;gap:5px}
+#nav button{display:flex;text-align:left;align-items:center;gap:11px;min-width:0;padding:8px 11px;line-height:1.35;background-color:#0d191cbb}
+#nav button:hover,#nav button:focus-visible{background:#193137ec}
+#nav button[aria-pressed=true]{background:var(--p)}
+#nav button span{min-width:0}
+#nav em{display:block;font:13px/1.4 Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.89}
+#nav i{font:italic 18px Georgia,serif;opacity:.8;color:var(--p)}
+#nav [aria-pressed=true] i{color:inherit}
+#switch{display:none}
+#guide{text-align:center;font-size:12px;letter-spacing:.05em;text-shadow:1px 1px 5px #000}
+footer{bottom:max(1.6vh,env(safe-area-inset-bottom));font-size:11px;color:#fffefaeb;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;text-shadow:0 1px 4px black}
+a{color:inherit;text-underline-offset:2px}
+#busy{top:50%;text-align:center;pointer-events:none}
+#busy:empty{display:none}
+#more{margin-left:6px}
+dialog{color:var(--w);padding:28px;background:#152022;border:1px solid var(--bd);width:min(92vw,540px);border-radius:6px}
+dialog::backdrop{background:#0812159c}dialog h2{font:28px Georgia,serif;margin:0}
+@media(max-width:1060px),(max-height:610px){
+ header{top:max(20px,env(safe-area-inset-top));gap:8px}header>div:last-child{display:grid;gap:5px}
+ #more{margin:0}button{padding:7px 10px;white-space:nowrap;font-size:13px}
+ #menu{bottom:calc(78px + env(safe-area-inset-bottom))}
+ footer{font-size:10px;line-height:1.36;display:block}
+ #sub{font-size:12px}#title{max-width:63vw}#guide{font-size:11px;letter-spacing:0}
+ #switch{display:grid;grid-template-columns:1fr 1.6fr 1fr;max-width:450px;margin:8px auto 0;gap:4px}
+ #switch button{background:#102022df;min-height:40px}
+ #switch button[aria-expanded=true]{color:var(--p);border-color:var(--p)}
+ #nav{display:none;grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px;gap:3px;overflow:auto;max-height:calc(100vh - 195px);max-height:calc(100dvh - 195px)}
+ #menu[data-open=true] #nav{display:grid;background:#11191bf5}
+ #menu[data-open=true] #guide{display:none}
+ #nav button{padding:8px 5px;font-size:13px;gap:6px}
+ #nav em{font-size:12px}
+}
+@media(max-width:510px){
+ small,#index{font-size:10px;letter-spacing:.13em}
+ #nav button{font-size:12px;justify-content:center;min-height:45px}
+ #nav i{font-size:12px}#nav em{display:none}
+ #menu{bottom:calc(88px + env(safe-area-inset-bottom))}
+ #guide{font-size:0}#guide:after{font-size:11px;content:'拖动环视　·　双击复位　·　展开地点列表'}
+ #guide.unfolded{font-size:11px}#guide.unfolded:after{display:none}
+ #title{font-size:clamp(20px,6vw,28px)}#desc{display:block;max-width:60vw}
+}
+@media(max-width:365px){#nav{grid-template-columns:repeat(2,minmax(0,1fr))}#menu{bottom:calc(97px + env(safe-area-inset-bottom))}}
+@media(max-height:520px){
+ #guide,#desc,#nav em{display:none}header{top:12px}header>div:last-child{display:flex}
+ #nav{grid-template-columns:repeat(4,minmax(0,1fr));max-height:calc(100dvh - 150px)}
+ #nav button{font-size:12px;min-height:32px;padding:4px;justify-content:center}
+ #nav i{font-size:12px}#title{font-size:21px}#menu{bottom:calc(59px + env(safe-area-inset-bottom))}
+ footer{font-size:10px}#switch button{min-height:34px}
+}
+@media(max-height:520px) and (max-width:540px){
+ #nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #menu{bottom:calc(86px + env(safe-area-inset-bottom))}
+ header>div:last-child{display:grid}
+}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="可拖动的牛津街景"></canvas><img id="fallback" alt="牛津全景展开图" hidden>
+<header><div><small>OXFORD &nbsp; / &nbsp; THE HIGH &nbsp; · &nbsp; <span id="index"></span></small><h1 id="title" lang="en" aria-live="polite">After the rain</h1><div id="sub"><span id="nameZh"></span><span id="desc"></span></div></div>
+<div><button id="audio" aria-pressed="false">开启环境声</button><button id="more">关于</button></div></header>
+<div id="busy" role="status">正在载入全景</div>
+<section id="menu" data-open="false">
+<div id="guide">拖动环视　·　滚轮缩放　·　双击复位　·　按 [ ] 前后切换</div>
+<nav id="nav" aria-label="高街十二景 · Panorama stops"></nav>
+<div id="switch"><button id="prev" aria-label="上一站 · Previous">‹　上一站</button><button id="list" aria-controls="nav" aria-expanded="false">十二处全景　⌃</button><button id="next" aria-label="下一站 · Next">下一站　›</button></div>
+</section>
+<footer><div>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0<br>© Environment Agency copyright and/or database right 2022. All rights reserved. · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL 3.0</a></div><div>Oxford High Open contributors &nbsp; · &nbsp; 2026 &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by/4.0/">美术与声音 CC BY 4.0</a> · 播放器 GPL-3.0-or-later</div></footer>
+<dialog id="info"><h2>Oxford High Open</h2><p>从莫德林桥向西，沿高街走到卡法克斯。十二处全景全部来自同一个 Blender 工程。画面由 AI 辅助创作，部分立面、雕塑和商铺为艺术推定。网页提供固定位置的球形全景，完整空间可在工程内自由行走。</p><p>本项目最初受 <a href="https://github.com/w1379/Edinburgh-Through-the-Lens" target="_blank" rel="noopener noreferrer" lang="en">w1379 · Edinburgh Through the Lens</a> 启发。牛津版第一份提示词改写自作者公开的<a href="https://github.com/w1379/Edinburgh-Through-the-Lens/blob/main/docs/prompt.md" target="_blank" rel="noopener noreferrer">爱丁堡提示词</a>。经作者许可，<a href="docs/prompt.md">牛津改写稿</a>随项目开源，采用 CC BY 4.0。</p><p>拖动鼠标或手指环视。用方向键旋转，按 + 和 − 变焦，按 0 复位。数字 1 至 9 直达前九站，A、B、C 直达第 10 至 12 站。按 [ 或 ] 逐站移动。环境声由雨滴、街道底噪、脚步和钟声合成。</p><p lang="en">Drag to look around. Use [ and ] to change stops, + and − to zoom, or 0 to reset. Select 1–9 or A–C to jump to a view.</p><p>页面和生成器按 GPL-3.0-or-later 授权。独立美术及声音在可授权范围内采用 CC BY 4.0。地图、测绘与 CC0 材料保留各自许可。请随页保留<a href="NOTICE.md">署名说明</a>与<a href="data/README.md">同版地理数据</a>。<a href="index.html">影片导览</a>　<a href="Oxford-Atlas.html">高街图册</a></p><form method="dialog"><button>返回街道</button></form></dialog>
+<script>
+'use strict';
+const pics=__PANORAMAS__, sound='__SOUND__';
+const places=[
+ ['Magdalen Bridge','莫德林桥','隔着切尔韦尔河望向学院大塔',.135],
+ ['Examination Schools','考试大楼','从高街看杰克逊设计的拱形门廊与石格高窗',.31],
+ ['The Queen’s College','皇后学院','从街南望向弧顶门楼和石砌屏墙',.25],
+ ['Front Quad','皇后学院前院','穿过门厅，抬头看北面的门廊与钟楼',.24],
+ ['University College','大学学院','转向街南的主门、凸窗和曲线山墙',.24],
+ ['Main Quad','大学学院主院','从院内回望通往 High Street 的拱门',.21],
+ ['University Church of St Mary','圣母大学教堂','沿教堂南立面寻找扭柱门廊和尖塔',.355],
+ ['Brasenose College','布雷齐诺斯学院','七座山墙和凸窗分列塔门两侧',.318],
+ ['All Saints','林肯学院图书馆','在图尔街口看旧教堂的柱廊、石栏与尖塔',.343],
+ ['New Parade','市场街面','沿店铺门楣寻找通向室内市场的入口',.174],
+ ['Covered Market','市场内廊','循着屋架望向第三通道深处的钟',.119],
+ ['Carfax','卡法克斯','行程西端的街道交汇处与钟塔',.22]];
+const shortcuts='123456789abc',num=i=>String(i+1).padStart(2,'0');
+const $=id=>document.getElementById(id),canvas=$('view'),gl=canvas.getContext('webgl',{alpha:false,antialias:false});
+let x=0,y=.15,f=78,spot=0,pointer=null,program,tex,uniform;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function init(){
+ if(!gl)throw Error('WebGL unavailable');
+ function shader(type,src){
+  let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;
+ }
+ program=gl.createProgram();
+ gl.attachShader(program,shader(gl.VERTEX_SHADER,'attribute vec2 pos;varying vec2 p;void main(){p=pos;gl_Position=vec4(pos,0.,1.);}'));
+ gl.attachShader(program,shader(gl.FRAGMENT_SHADER,
+ 'precision highp float;varying vec2 p;uniform vec4 view;uniform sampler2D pano;void main(){'+
+ 'vec3 q=normalize(vec3(p*view.zw,1.));float c=cos(view.y),s=sin(view.y);'+
+ 'vec3 r=vec3(q.x,q.y*c+q.z*s,q.z*c-q.y*s);'+
+ 'vec2 uv=vec2(.5+(view.x+atan(r.x,r.z))/6.283185307,.5-asin(clamp(r.y,-1.,1.))/3.141592654);'+
+ 'gl_FragColor=texture2D(pano,uv);}'));
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(program,'pos');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ uniform=gl.getUniformLocation(program,'view');
+}
+let usable=true;
+try{init()}catch(err){usable=false;canvas.hidden=true;$('fallback').hidden=false;$('guide').className='unfolded';$('guide').textContent='此浏览器显示全景展开图';}
+function draw(){
+ if(!usable)return;
+ const k=Math.min(devicePixelRatio||1,2);
+ const w=Math.round(canvas.clientWidth*k),h=Math.round(canvas.clientHeight*k);
+ if(!w||!h)return;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ gl.viewport(0,0,w,h);
+ const d=Math.tan(f*Math.PI/360)*Math.min(1.15,w/h);
+ gl.uniform4f(uniform,x,y,d,d*h/w);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function reset(){x=0;y=places[spot][3];f=innerWidth>innerHeight?89:106;draw()}
+let expanded=false;
+function showList(open){
+ expanded=open;
+ $('menu').setAttribute('data-open',String(open));$('list').setAttribute('aria-expanded',String(open));
+ $('list').textContent=open?'收起地点　⌄':'十二处全景　⌃';
+}
+$('list').onclick=()=>showList(!expanded);
+$('prev').onclick=()=>go(spot-1);$('next').onclick=()=>go(spot+1);
+function go(i){
+ i=(i+places.length)%places.length;
+ spot=i;pointer=null;showList(false);const p=places[i];
+ $('index').textContent=num(i)+' / '+places.length;$('title').textContent=p[0];$('nameZh').textContent=p[1];$('desc').textContent=p[2];
+ Array.from($('nav').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j?'true':'false'));
+ $('busy').textContent='正在载入全景';
+ const a=new Image();
+ a.onload=()=>{
+  if(spot!==i)return;
+  if(usable){
+   let src=a;
+   if(a.width>gl.getParameter(gl.MAX_TEXTURE_SIZE)){
+    src=document.createElement('canvas');src.width=gl.getParameter(gl.MAX_TEXTURE_SIZE);src.height=src.width/2;
+    src.getContext('2d').drawImage(a,0,0,src.width,src.height)
+   }
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);
+  }else $('fallback').src=a.src;
+  $('busy').textContent='';reset();
+ };
+ a.onerror=()=>{if(spot===i)$('busy').textContent='未能载入这个视点'};
+ a.src='data:image/jpeg;base64,'+pics[i];
+}
+places.forEach((p,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<i>'+num(i)+'</i><span>'+p[1]+'<em lang="en">'+p[0]+'</em></span>';
+ b.title=p[0]+' · '+shortcuts[i].toUpperCase();
+ b.setAttribute('aria-label',num(i)+' '+p[1]+' · '+p[0]);b.setAttribute('aria-keyshortcuts',shortcuts[i]);
+ b.onclick=()=>go(i);$('nav').append(b);
+});
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointer=[e.clientX,e.clientY,x,y]};
+canvas.onpointermove=e=>{if(!pointer)return;let k=f*.01745/Math.max(innerHeight,innerWidth);
+ x=pointer[2]-(e.clientX-pointer[0])*k;y=clamp(pointer[3]+(e.clientY-pointer[1])*k,-1.43,1.43);draw()};
+canvas.onlostpointercapture=()=>pointer=null;
+canvas.ondblclick=reset;
+canvas.onwheel=e=>{e.preventDefault();f=clamp(f*Math.exp(e.deltaY*.001),32,112);draw()};
+addEventListener('resize',draw);
+addEventListener('keydown',e=>{
+ if($('info').open||e.altKey||e.ctrlKey||e.metaKey)return;
+ const jump=e.key.length===1?shortcuts.indexOf(e.key.toLowerCase()):-1;
+ if(jump!==-1)return go(jump);
+ if(e.key==='[')return go(spot-1);
+ if(e.key===']')return go(spot+1);
+ if(e.key==='Escape')return showList(false);
+ if(e.key==='0')return reset();
+ const z=({ArrowRight:[.09,0,0],ArrowLeft:[-.09,0,0],ArrowUp:[0,.06,0],ArrowDown:[0,-.06,0],'+':[0,0,-6],'-':[0,0,6]})[e.key];
+ if(z){e.preventDefault();x+=z[0];y=clamp(y+z[1],-1.43,1.43);f=clamp(f+z[2],32,112);draw()}
+});
+let rain;
+$('audio').onclick=async()=>{
+ if(!rain){rain=new Audio('data:audio/wav;base64,'+sound);rain.loop=true;rain.volume=.74}
+ if(rain.paused)await rain.play();else rain.pause();
+ $('audio').setAttribute('aria-pressed',String(!rain.paused));$('audio').textContent=rain.paused?'开启环境声':'关闭环境声';
+};
+$('more').onclick=()=>$('info').showModal();
+go(0);
+</script>
+</body></html>

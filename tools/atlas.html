@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oxford High Open · 高街图册</title>
+<style>
+:root{--paper:#f4f2ea;--ink:#1a3432;--quiet:#52615c;--line:#bfc4b9;--mark:#963a23;--sand:#ece8dc}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding:24px 4.5vw 30px;max-width:1900px}
+button,select,a{color:inherit;cursor:pointer}
+button,select{background:transparent;border:0;padding:0;font:inherit}
+button:hover,select:hover,a:hover{color:var(--mark)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:4px}
+h1,h2,p,figure,dl,dd{margin:0}
+h1,h2{font:normal clamp(28px,3.5vw,69px)/1.08 Georgia,serif;letter-spacing:-.036em}
+h1 i{color:var(--mark)}
+h2{font-size:clamp(22px,2vw,37px)}
+a{text-underline-offset:3px}
+header,.heading,.row,.controls,footer,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--ink);padding-bottom:12px}
+.brand,.tag,dt,.legend{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px}
+.heading{align-items:flex-end;padding:25px 0 22px}
+.heading p{color:var(--quiet);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,2.18fr) minmax(350px,1fr);gap:2.7vw}
+figure,aside{min-width:0}
+#enlarge{display:block;width:100%;cursor:zoom-in}
+img{background:var(--ink)}
+#hero{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+.controls{border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}
+.controls button{display:flex;gap:7px;align-items:center}
+.controls b{font-size:21px;font-weight:400}
+#serial{font:14px/1 Consolas,monospace;letter-spacing:.12em}
+figcaption{padding-top:17px;display:grid;grid-template-columns:1fr 1.5fr;gap:18px;align-items:start}
+.tag{color:var(--mark);margin-bottom:6px}
+figcaption p{font:15px/1.9 Georgia,"Songti SC","SimSun",serif;max-width:39em}
+aside{border-top:3px solid var(--ink);padding-top:12px}
+.legend a{letter-spacing:0;text-transform:none;font-weight:500}
+#plan{display:block;width:100%;aspect-ratio:1030/428;background:var(--sand);margin:9px 0 3px;border:1px solid #dad9cc;cursor:crosshair;touch-action:manipulation}
+#plan text{font:bold 27px Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:#ebe8dc;stroke-width:6;stroke-linejoin:round}
+#credit{display:block;color:var(--quiet);font-size:11px;line-height:1.7}
+#credit a{white-space:nowrap}
+#part{margin:16px 0 12px;padding:9px 2px;color:var(--ink);font-size:14px;border-block:1px solid var(--line);width:100%;border-radius:0}
+#thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:44px}
+#thumbs button{min-width:0;position:relative}
+#thumbs button[aria-pressed=true]{outline:2px solid var(--mark);outline-offset:2px}
+#thumbs img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+#thumbs span{position:absolute;bottom:0;left:0;background:#102624d8;color:#f7f4e9;padding:1px 4px;font:11px/1.4 monospace}
+dl{display:grid;grid-template-columns:1fr 1fr;margin:15px 0}
+dl div{padding:8px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--quiet);letter-spacing:.04em;font-size:11px}
+dd{font:16px/1.35 Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#coords{grid-column:1/-1}
+#coords dd{font:13px/1.65 Consolas,monospace}
+.help{font-size:12px;color:var(--quiet)}
+.help summary{cursor:pointer}
+.help p{margin:6px 0}
+#guide{margin-top:30px;border-top:2px solid var(--ink);padding-top:16px}
+#sections{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 14px;margin:15px 0}
+#sections button{text-align:left;display:flex;flex-direction:column;justify-content:flex-start}
+#sections button[aria-current=true]{color:var(--mark)}
+#sections button[aria-current=true] img{outline:2px solid var(--mark);outline-offset:2px}
+#sections img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:7px}
+#sections b{font:16px/1.25 Georgia,serif}
+#sections span{font-size:12px}
+#about{margin:24px 0 0;padding:16px 0 10px;border-top:1px solid var(--line);color:var(--quiet);font-size:13px}
+footer{border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--quiet);align-items:start;flex-wrap:wrap}
+dialog{padding:0;max-height:98vh;max-width:98vw;background:#172422;border:0;color:white}
+dialog::backdrop{background:#0a1614ef}
+dialog img{display:block;max-width:96vw;max-height:86vh;object-fit:contain;margin:auto}
+dialog .row{padding:8px 18px;font-size:13px}dialog button:hover,dialog a:hover{color:#ffd092}
+#close{font-size:17px}
+@media(max-width:1040px){body{padding:18px 4vw}main{grid-template-columns:1fr;gap:20px}aside{display:grid;grid-template-columns:1fr 1fr;gap:23px}#part{margin-top:0}#sections{grid-template-columns:repeat(4,minmax(0,1fr))}.heading{padding:19px 0}}
+@media(max-width:710px){aside,figcaption,.heading{display:block}.heading p{margin-top:6px}.heading{padding:17px 0 13px}figcaption p{margin-top:8px;font-size:14px;line-height:1.75}#part{margin-top:12px}#sections{grid-template-columns:repeat(2,minmax(0,1fr))}header{align-items:start}nav{justify-content:flex-end;gap:2px 11px;font-size:12px}.brand{font-size:10px}.controls{font-size:12px}dialog .row{flex-wrap:wrap;gap:6px 10px}#serial{letter-spacing:0}.heading p{font-size:12px}.legend{font-size:10px}.brand span{display:none}.tag{font-size:10px}dd{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){#sections img,#thumbs img{transition:filter .2s}button:hover img{filter:brightness(1.08)}}
+</style>
+</head>
+<body>
+<header><div class="brand">Oxford High Open <span>　/　Field notes　05</span></div>
+<nav aria-label="图册导航"><a href="#guide">地点索引</a><a href="data/plates.json" download>机位数据 ↓</a><a href="#about">来源与授权</a></nav></header>
+<div class="heading"><h1 lang="en">The High <i>in forty views</i></h1><p>牛津高街图册　·　AI 辅助三维重建　/　Blender Cycles</p></div>
+<main id="stage">
+<figure>
+<button id="enlarge" aria-label="放大图版"><img id="hero" src="docs/images/bridge.jpg" alt="桥面"></button>
+<div class="controls"><button id="prev"><b>←</b>上一幅</button><span id="serial">01 / 40</span><button id="next">下一幅<b>→</b></button></div>
+<figcaption aria-live="polite"><div><div class="tag" id="site"></div><h2 id="caption" lang="en"></h2></div><p id="notes"></p></figcaption>
+</figure>
+<aside>
+<div><div class="legend">Camera position &nbsp; / &nbsp; 虚拟机位<a href="data/README.md">数据说明 ↗</a></div>
+<svg id="plan" viewBox="-900 -222 1030 428" role="img" aria-label="上北下南。点击建筑附近选择相邻机位，或使用下方地点菜单。">
+<path id="town" fill="#d1cbbd" stroke="#b4ada0" stroke-width=".8" fill-rule="evenodd"/>
+<path id="street" stroke="#fffdf5" fill="none" stroke-width="13"/>
+<path id="track" stroke="#a05b3e" fill="none" stroke-width="4"/>
+<g stroke="#294b46" stroke-width="2.5" fill="none"><path d="M-820 3V85 M-729 -31L-781 -135 M-584 -52L-608 -99 M-534 -73L-510 -173 M-415 -67L-437 64 M-351 -89L-360 -152 M-265 -60L-231 48 M-50 70L-66 -35"/><path d="M-829 131v12h100v-12"/></g>
+<text x="-868" y="107">Carfax</text><text x="-847" y="-145">Market</text>
+<text x="-683" y="-111">Brasenose</text><text x="-566" y="-182">St Mary’s</text>
+<text x="-476" y="86">Univ</text><text x="-411" y="-162">Queen’s</text>
+<text x="-273" y="69">Schools</text><text x="-155" y="-45">Magdalen</text><text x="-819" y="174">100 m</text>
+<path fill="#1e3d36" d="M67 -153l-12 37 12-8 12 8Z"/><text x="56" y="-163">N</text>
+<g id="dots"></g><g id="needle"><circle r="25" fill="#f9f5e8" stroke="#8f301c" stroke-width="4"/><path d="M0 -43L-14 7 0 1 14 7Z" fill="#9d361e"/><circle r="5" fill="#73301f"/></g>
+</svg>
+<div id="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="LICENSES/ODbL-1.0.txt">ODbL 1.0</a><br>点击平面图附近的点，或从菜单切换地点。</div></div>
+<div>
+<select id="part" aria-label="选择地点"></select>
+<div id="thumbs" role="group" aria-label="本地点的图版"></div>
+<dl><div><dt>焦距 · Lens</dt><dd id="lens"></dd></div><div><dt>朝向 · Heading</dt><dd id="heading"></dd></div>
+<div><dt>俯仰角 · Pitch</dt><dd id="pitch"></dd></div><div><dt>场景 / 帧 · Source</dt><dd id="pose"></dd></div>
+<div id="coords"><dt>本地坐标 · X Y Z　(m)</dt><dd id="xyz"></dd></div></dl>
+<details class="help"><summary>怎样在工程里找到这个机位</summary><p>01 表示主场景，05 表示从考试大楼到市场的场景，斜杠后是帧号。标有 plates 的近景由 <a href="tools/carvings.py">carvings.py</a> 以镜头轨迹中点生成。俯仰角对应光轴，镜头移轴量另见机位数据。</p><p>箭头以正北为 0° 顺时针旋转。坐标原点与地面高度均取自模型。点图放大，用左右键翻页，按 Esc 退出放大。</p></details>
+</div>
+</aside>
+</main>
+<section id="guide"><div class="legend">From bridge to tower　/　地点索引<a href="docs/zh.md">工程导览 ↗</a></div><div id="sections"></div></section>
+<div id="about">图版均由同一份 Blender 模型渲染，包含艺术推定和原创替换。详见<a href="docs/carving.md">石雕说明</a>。本项目最初受 <a href="https://github.com/w1379/Edinburgh-Through-the-Lens">w1379 · Edinburgh Through the Lens</a> 启发。首份创作指令改写自作者的<a href="https://github.com/w1379/Edinburgh-Through-the-Lens/blob/main/docs/prompt.md">爱丁堡提示词</a>，<a href="docs/prompt.md">牛津改写稿</a>经许可随项目开源。</div>
+<footer><p>Oxford High Open contributors · 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">独立美术与文字 CC BY 4.0</a><br><a href="LICENSE">代码 GPL-3.0-or-later</a>　<a href="NOTICE.md">署名与分项许可</a>　<a href="data/README.md">对应地理数据</a></p>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL 1.0<br>© Environment Agency copyright and/or database right 2022. All rights reserved.<br><a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a></p></footer>
+<dialog id="detail"><img id="large" alt=""><div class="row"><button id="back" aria-label="上一幅">←</button><span id="cr"></span><button id="forward" aria-label="下一幅">→</button><a id="file" target="_blank" rel="noopener">原图 ↗</a><button id="close" autofocus>关闭</button></div></dialog>
+<noscript>请启用本地 JavaScript 来切换图版。也可以直接查看 docs/images 和 docs/carvings 内的 JPEG。</noscript>
+<script>
+'use strict';
+const data=__ATLAS_DATA__,photos=data.photos,$=id=>document.getElementById(id);
+let current=0,group=-1;
+const map=$('plan'),dialog=$('detail');
+const label=n=>String(n+1).padStart(2,'0');
+const src=i=>'docs/'+photos[i].id+'.jpg';
+$('town').setAttribute('d',data.blocks);
+for(let k of ['street','track'])$(k).setAttribute('d',data.route);
+function thumbnail(i,section){
+ const p=photos[i],b=document.createElement('button'),img=new Image(),tag=document.createElement('span');
+ img.alt='';img.src=src(i);img.loading=section?'lazy':'eager';img.decoding='async';b.append(img);
+ if(section){
+  const name=document.createElement('b');name.lang='en';name.textContent=p.en;b.append(name);
+  tag.textContent=label(p.part)+'　'+p.zh;
+ }else{
+  b.title=p.title;b.setAttribute('aria-label',p.title);tag.textContent=label(i);
+ }
+ b.append(tag);b.onclick=()=>{go(i);if(section)$('stage').scrollIntoView({block:'start'})};return b;
+}
+photos.forEach((p,i)=>{
+ if(!i||photos[i-1].part!==p.part){
+  const o=new Option(label(p.part)+'　'+p.en+' · '+p.zh,String(i));
+  $('part').append(o);$('sections').append(thumbnail(i,true));
+ }
+ const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ dot.setAttribute('cx',p.xyz[0]);dot.setAttribute('cy',-p.xyz[1]);
+ dot.setAttribute('r',6);dot.setAttribute('fill','#224c44');dot.setAttribute('stroke','#fff');dot.setAttribute('stroke-width',1.2);
+ $('dots').append(dot);
+});
+function large(){
+ const p=photos[current];$('large').src=src(current);$('large').alt=p.title+' · '+p.zh;
+ $('cr').textContent=label(current)+' / '+photos.length+'　'+p.title;$('file').href=src(current);
+}
+function go(i,hash=true){
+ current=(i+photos.length)%photos.length;
+ const p=photos[current];
+ $('hero').src=src(current);$('hero').alt=p.title+' · '+p.zh;
+ $('serial').textContent=label(current)+' / '+photos.length;
+ $('caption').textContent=p.title;$('site').textContent=p.en+'　/　'+p.zh;$('notes').textContent=p.text;
+ $('lens').textContent=p.lens_mm+' mm';$('heading').textContent=p.heading.toFixed(1)+'°';
+ $('pitch').textContent=(p.pitch>0?'+':'')+p.pitch.toFixed(1)+'°';$('pose').textContent=p.source;
+ $('xyz').textContent=p.xyz.map(n=>n.toFixed(2)).join('　');
+ $('needle').setAttribute('transform','translate('+p.xyz[0]+' '+(-p.xyz[1])+') rotate('+p.heading+')');
+ if(group!==p.part){
+  group=p.part;$('part').selectedIndex=group;
+  $('thumbs').replaceChildren();
+  photos.forEach((entry,j)=>{if(entry.part===group)$('thumbs').append(thumbnail(j,false))});
+  Array.from($('sections').children).forEach((el,j)=>el.setAttribute('aria-current',String(j===group)));
+ }
+ const first=Number($('part').value);
+ Array.from($('thumbs').children).forEach((el,j)=>el.setAttribute('aria-pressed',String(first+j===current)));
+ if(dialog.open)large();
+ if(hash)try{history.replaceState(null,'','#'+p.id)}catch(err){}
+}
+function restore(){
+ const i=photos.findIndex(p=>p.id===location.hash.slice(1));
+ if(i!==-1)go(i,false);
+}
+$('part').onchange=()=>go(Number($('part').value));
+$('prev').onclick=$('back').onclick=()=>go(current-1);
+$('next').onclick=$('forward').onclick=()=>go(current+1);
+$('enlarge').onclick=()=>{large();dialog.showModal()};
+$('close').onclick=()=>dialog.close();
+map.onclick=e=>{
+ const pos=map.createSVGPoint();pos.x=e.clientX;pos.y=e.clientY;
+ const p=pos.matrixTransform(map.getScreenCTM().inverse());
+ const distances=photos.map(({xyz})=>Math.hypot(xyz[0]-p.x,-xyz[1]-p.y));
+ go(distances.indexOf(Math.min(...distances)));
+};
+addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(current+(e.key==='ArrowRight'?1:-1))}
+});
+addEventListener('hashchange',restore);
+go(0,false);restore();
+</script></body></html>

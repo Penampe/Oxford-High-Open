@@ -1,0 +1,332 @@
+{
+  "provider": "Poly Haven",
+  "asset_license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "asset_policy": "https://polyhaven.com/license",
+  "api_terms": "https://github.com/Poly-Haven/Public-API/blob/master/ToS.md",
+  "checked_date": "2026-12-13",
+  "verification": "Each local file matched the download URL, byte count and MD5 published in the Poly Haven files API. SHA-256 is independently computed from the local bytes. Names in ref/ differ from the source filenames.",
+  "assets": [
+    {
+      "id": "asphalt_02",
+      "name": "Asphalt 02",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "asset_url": "https://polyhaven.com/a/asphalt_02",
+      "manifest_url": "https://api.polyhaven.com/files/asphalt_02",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "files": [
+        {
+          "path": "ref/asphalt_diff.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_diff_2k.jpg",
+          "bytes": 3075676,
+          "md5": "336af399fd98a39ab986d8b3bf73b4ff",
+          "sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c"
+        },
+        {
+          "path": "ref/asphalt_nor_gl.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+          "bytes": 4943950,
+          "md5": "77ebd1cc0b020ccaa1c6b58f103d1f75",
+          "sha256": "ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21"
+        },
+        {
+          "path": "ref/asphalt_rough.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_rough_2k.jpg",
+          "bytes": 2230457,
+          "md5": "6fe669ab38640ef2009d6a28d1ad5ee9",
+          "sha256": "b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c"
+        }
+      ]
+    },
+    {
+      "id": "bark_willow",
+      "name": "Bark Willow",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "asset_url": "https://polyhaven.com/a/bark_willow",
+      "manifest_url": "https://api.polyhaven.com/files/bark_willow",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "files": [
+        {
+          "path": "ref/bark_diff.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_willow/bark_willow_diff_1k.jpg",
+          "bytes": 779438,
+          "md5": "792d4f8467fe360092eee335ee60b698",
+          "sha256": "c7de3072c2320934a3d9f5bc6c9cb58819952c0b3bd04f4e71b24cf89dbb6ad6"
+        },
+        {
+          "path": "ref/bark_nor_gl.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_willow/bark_willow_nor_gl_1k.jpg",
+          "bytes": 1438304,
+          "md5": "91ffa6e3a1ba8cccb714908ef50122d5",
+          "sha256": "9d5a771315a85c2d890526af9826843e7967ed3330da49bef7e86c3e5a6c0b6a"
+        },
+        {
+          "path": "ref/bark_rough.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_willow/bark_willow_rough_1k.jpg",
+          "bytes": 372597,
+          "md5": "794115a3942e6e435274aabfa0967818",
+          "sha256": "4de7f44cbd2c787555a8504ca35fe2f036a33e4d180d0ee9b17d3c20380ac965"
+        }
+      ]
+    },
+    {
+      "id": "brick_wall_08",
+      "name": "Brick Wall 08",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "asset_url": "https://polyhaven.com/a/brick_wall_08",
+      "manifest_url": "https://api.polyhaven.com/files/brick_wall_08",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "files": [
+        {
+          "path": "ref/brick_diff.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_08/brick_wall_08_diff_1k.jpg",
+          "bytes": 722173,
+          "md5": "8cf5c09c4b0730a948be6a81b881727a",
+          "sha256": "e20bb6a284e612c4b3fd67e501fb1578705de3559872434e98be832c42671b85"
+        },
+        {
+          "path": "ref/brick_nor_gl.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_08/brick_wall_08_nor_gl_1k.jpg",
+          "bytes": 1068884,
+          "md5": "193f57b6dbcfea5831e2f8b96e3df397",
+          "sha256": "d35e7be27c840ba20d68d10276a5954190ec5a3b2d8c8fd6672a6f7c6386e1df"
+        },
+        {
+          "path": "ref/brick_rough.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_08/brick_wall_08_rough_1k.jpg",
+          "bytes": 477096,
+          "md5": "433625a43bcb05c40fddb7aa047872a8",
+          "sha256": "6d36270393e4c90ffad99939a192f2f783b3b819ccc5a58c24f19c05c3b0e51d"
+        }
+      ]
+    },
+    {
+      "id": "concrete_pavement_02",
+      "name": "Concrete Pavement 02",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "asset_url": "https://polyhaven.com/a/concrete_pavement_02",
+      "manifest_url": "https://api.polyhaven.com/files/concrete_pavement_02",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "files": [
+        {
+          "path": "ref/walk_diff.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavement_02/concrete_pavement_02_diff_2k.jpg",
+          "bytes": 4215026,
+          "md5": "d0aa888aa34ab72209591e0190d23b67",
+          "sha256": "a634f169ef1bb928585340f7feac69375b2bbbdfc0448e316dbaebe03bd5bf89"
+        },
+        {
+          "path": "ref/walk_nor_gl.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavement_02/concrete_pavement_02_nor_gl_2k.jpg",
+          "bytes": 5429141,
+          "md5": "6d631458c9c41566ece8ffd479cdf41f",
+          "sha256": "5bd05a222f82cceb6001847dcdf3b75b623ddb38b9cd00acbf4663299553c366"
+        },
+        {
+          "path": "ref/walk_rough.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavement_02/concrete_pavement_02_rough_2k.jpg",
+          "bytes": 2243259,
+          "md5": "1444bb4d7474d80f61d250839b973ec7",
+          "sha256": "788dcdd015bafdf8759b83294628dc6cce464a5d38bc98e8f4458373941f8bc7"
+        }
+      ]
+    },
+    {
+      "id": "grass_path_2",
+      "name": "Grass Path 2",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "asset_url": "https://polyhaven.com/a/grass_path_2",
+      "manifest_url": "https://api.polyhaven.com/files/grass_path_2",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "files": [
+        {
+          "path": "ref/soil_diff.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_2/grass_path_2_diff_1k.jpg",
+          "bytes": 716010,
+          "md5": "48cebe95af233211c9469a9bfe2f42f2",
+          "sha256": "7f30b163739435c11f500f3818c7bb4922bab5f2734cc9ba6dd36817f0c9a8ab"
+        },
+        {
+          "path": "ref/soil_nor_gl.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_2/grass_path_2_nor_gl_1k.jpg",
+          "bytes": 831959,
+          "md5": "aa04d930b6af2bd7e3252e31776822bd",
+          "sha256": "4f6e911619d4c79a6bc340a64eac1e5fcbae8e54ea2674ed1892f6a9a1dfb5fa"
+        }
+      ]
+    },
+    {
+      "id": "old_sandstone_02",
+      "name": "Old Sandstone 02",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "asset_url": "https://polyhaven.com/a/old_sandstone_02",
+      "manifest_url": "https://api.polyhaven.com/files/old_sandstone_02",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "files": [
+        {
+          "path": "ref/rock_diff.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_sandstone_02/old_sandstone_02_diff_2k.jpg",
+          "bytes": 3149934,
+          "md5": "a9ffa9168384297e720cbe0bb7de9c0a",
+          "sha256": "6cb1d16af8cbcfccc72e1466e3f288f1e74a8befb1281460b8520ab754becb0a"
+        },
+        {
+          "path": "ref/rock_nor_gl.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_sandstone_02/old_sandstone_02_nor_gl_2k.jpg",
+          "bytes": 4060255,
+          "md5": "9ca8b9c1e883878828c7e7f615330ea8",
+          "sha256": "79a498bba79483ce16d2d7271bf2e120a069fd6829bc0e0f38fe8ed1ce681a75"
+        },
+        {
+          "path": "ref/rock_rough.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_sandstone_02/old_sandstone_02_rough_2k.jpg",
+          "bytes": 2506137,
+          "md5": "4a03d9466cd3da76c22737cd5e36f4db",
+          "sha256": "45f4411cfe86daa1637c0a38510a1a27683e71f06037b84543b85a569b76d1cf"
+        }
+      ]
+    },
+    {
+      "id": "roof_slates_02",
+      "name": "Roof Slates 02",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "asset_url": "https://polyhaven.com/a/roof_slates_02",
+      "manifest_url": "https://api.polyhaven.com/files/roof_slates_02",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "files": [
+        {
+          "path": "ref/slate_diff.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_diff_1k.jpg",
+          "bytes": 515626,
+          "md5": "d7683ac63f6d46159790186f2e19919f",
+          "sha256": "de3d2729ab385c5f7dd7106d3b435c737f6d2c3ea8883cea37de53cec2a34867"
+        },
+        {
+          "path": "ref/slate_nor_gl.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_nor_gl_1k.jpg",
+          "bytes": 763206,
+          "md5": "e661093ac3305df7de9159ad07ef5f75",
+          "sha256": "32be0c0ba1565856156a315dc98a773d72f1a03415930657b8a8ad62bf60c1bf"
+        },
+        {
+          "path": "ref/slate_rough.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_rough_1k.jpg",
+          "bytes": 307076,
+          "md5": "90922aa9a6fe1bd6b6fc59548e476705",
+          "sha256": "737f95fdbb09e49670cbce09a78fe75c18bbaed597524db832f0227df0dce2cd"
+        }
+      ]
+    },
+    {
+      "id": "sandstone_blocks_05",
+      "name": "Sandstone Blocks 05",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "asset_url": "https://polyhaven.com/a/sandstone_blocks_05",
+      "manifest_url": "https://api.polyhaven.com/files/sandstone_blocks_05",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "files": [
+        {
+          "path": "ref/wall_diff.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_blocks_05/sandstone_blocks_05_diff_2k.jpg",
+          "bytes": 2302231,
+          "md5": "486e2b51beffc6c050d1e2b25fa47cbd",
+          "sha256": "46c0be03ddf94e2eee4cc4ce3aa5526dedfcb85f41e78ea95017640164596602"
+        },
+        {
+          "path": "ref/wall_nor_gl.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_blocks_05/sandstone_blocks_05_nor_gl_2k.jpg",
+          "bytes": 4187323,
+          "md5": "d4d54c89dce5e682e12e38f71db3820d",
+          "sha256": "df63ca75c87476f8ba0c6a3fab3fb841d590da2e5877a753815f20e1f091da1e"
+        },
+        {
+          "path": "ref/wall_rough.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_blocks_05/sandstone_blocks_05_rough_2k.jpg",
+          "bytes": 803972,
+          "md5": "ccd4bb18858f34cb2ea988dd758a3376",
+          "sha256": "b610b74693219169f970fba609376ab8a449c2e3b515d5ec3d2269fe080bcf33"
+        }
+      ]
+    },
+    {
+      "id": "white_sandstone_bricks_03",
+      "name": "White Sandstone Bricks 03",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "asset_url": "https://polyhaven.com/a/white_sandstone_bricks_03",
+      "manifest_url": "https://api.polyhaven.com/files/white_sandstone_bricks_03",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "files": [
+        {
+          "path": "ref/lightwall_diff.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_sandstone_bricks_03/white_sandstone_bricks_03_diff_1k.jpg",
+          "bytes": 572227,
+          "md5": "66a5b590dd1a7786219ac3de31958577",
+          "sha256": "c0a4a186abd95a96f8cfc6ff13cecbea513e1712f482220abc71b48832d6dd52"
+        },
+        {
+          "path": "ref/lightwall_nor_gl.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_sandstone_bricks_03/white_sandstone_bricks_03_nor_gl_1k.jpg",
+          "bytes": 610903,
+          "md5": "630b80240908aeda36ba1a6f269bd284",
+          "sha256": "12a7d032cda08b25b68408a7ad185c4a8b4cce1bef8aaa429c0a03b419831922"
+        },
+        {
+          "path": "ref/lightwall_rough.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_sandstone_bricks_03/white_sandstone_bricks_03_rough_1k.jpg",
+          "bytes": 252020,
+          "md5": "f9f133042671e024d640f7ceb539691f",
+          "sha256": "5e5f8aa2db376abbc0431ec824de4e41762d47118ba66b2adf595299ebc88768"
+        }
+      ]
+    },
+    {
+      "id": "overcast_soil_puresky",
+      "name": "Overcast Soil (Pure Sky)",
+      "authors": {
+        "Sergej Majboroda": "Original",
+        "Jarod Guest": "Sky Edits"
+      },
+      "asset_url": "https://polyhaven.com/a/overcast_soil_puresky",
+      "manifest_url": "https://api.polyhaven.com/files/overcast_soil_puresky",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "files": [
+        {
+          "path": "ref/sky.hdr",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/overcast_soil_puresky_2k.hdr",
+          "bytes": 4568000,
+          "md5": "877caf0680d7269037995f6567a67103",
+          "sha256": "5414e1ac0c35e451d28595b2a2cba05e2ca301fdeb755b0a469408443093dafc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oxford High Open · 雨后的牛津高街</title>
+<style>
+:root{--ink:#1f3532;--mut:#53615e;--bg:#f6f4ed;--red:#963e21;--line:#cbcabe;--cream:#f6edd7}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1760px;background:var(--bg);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;padding:26px 4vw}
+header,nav,.title,.foot,.sub,.section-head{display:flex;justify-content:space-between;align-items:center;gap:1em}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+header b,.label,.kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:650}
+header a{text-decoration:none;font-weight:600;color:var(--red)}
+header div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 1.5em}header a:hover{text-decoration:underline}
+.title{align-items:end;padding:30px 0 24px}.title p{margin:0 0 3px;color:var(--mut)}
+h1,h2{margin:0;font:normal clamp(34px,4.5vw,76px)/1.05 Georgia,serif;letter-spacing:-.045em}h1 i,h2 i{font-weight:normal;color:var(--red)}
+button,a{color:inherit;cursor:pointer}button{font:inherit;border:0;padding:0;background:transparent}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+nav{justify-content:flex-start;gap:clamp(15px,3.5vw,62px);padding:6px 0 18px;flex-wrap:wrap}
+nav button{text-align:left;color:var(--mut);padding:4px 0 7px;border-bottom:2px solid transparent;line-height:1.5}
+nav button span{display:block;font-size:12px;font-variant-numeric:tabular-nums}
+nav button[aria-pressed=true],nav button:hover{border-color:var(--red);color:var(--red)}
+nav button[aria-pressed=true]{font-weight:650}
+main{display:grid;grid-template-columns:minmax(0,2.13fr) minmax(330px,1fr);gap:2.5vw;align-items:start}
+video{display:block;width:100%;aspect-ratio:16/9;background:#101818;object-fit:contain}
+.sub{margin-top:12px;line-height:1.5}.sub small,aside small,.section-head small{color:var(--mut);font-size:12px}
+.sub span,.sub a{white-space:nowrap;color:var(--red);font-variant-numeric:tabular-nums}
+.sub strong{font-size:16px}
+#note{max-width:49em}
+aside{border-top:2px solid var(--ink);padding-top:8px;min-width:0}
+#map{width:100%;display:block;margin:7px 0 6px;background:#edeadf;border:1px solid #dbd7ca}
+#map text{fill:#123e35;font:600 27px Georgia,serif;paint-order:stroke;stroke:#f6f4ed;stroke-width:7;stroke-linejoin:round}
+#map .norm{font:24px Georgia}
+#map .landmarks path{fill:none;stroke:#425752;stroke-width:1.9}
+#map .landmarks circle{fill:#18483e;stroke:white;stroke-width:2.5}
+#stops{margin-top:11px}
+#stops button{width:100%;text-align:left;display:grid;grid-template-columns:42px 1fr auto;align-items:center;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;padding:clamp(3px,.27vw,6px) 0;gap:7px}
+#stops button:last-child{border-bottom:1px solid var(--line)}
+#stops span{font-size:12px;color:var(--mut)}
+#stops b{font-weight:400;line-height:1.35}
+#stops button:hover,#stops button[aria-current=true],#stops button[aria-current=true] span{color:var(--red)}
+#stops button[aria-current=true] b{font-weight:650}
+.gallery{margin-top:42px;border-top:1px solid var(--line);padding:23px 0 8px}
+h2{font-size:clamp(29px,3vw,43px);margin-bottom:16px}
+.section-head{align-items:baseline;flex-wrap:wrap;margin-bottom:15px;gap:0 20px}.section-head h2{margin-bottom:6px}
+.images{display:grid;grid-template-columns:repeat(3,1fr);gap:21px 16px}
+.images button{display:block;text-align:left}.images img{display:block;width:100%;aspect-ratio:16/9;margin-bottom:7px;background:#e6e0d4}
+.images button:hover{color:var(--red)}.images b{font:normal 17px Georgia,serif}.images span{display:flex;flex-wrap:wrap;gap:2px 15px;justify-content:space-between;align-items:baseline}
+.images small{font-size:12px;color:var(--mut)}
+.images button{min-width:0}
+.plates{border-top:2px solid var(--ink);scroll-margin-top:22px}
+.plates .kicker{color:var(--red);margin:0 0 10px}
+.plates p{max-width:47em;color:var(--mut);margin:0 0 8px}
+.plates .section-head{gap:0 2.5vw}
+#carvings b::before{content:attr(data-number);letter-spacing:.08em;margin-right:12px;color:var(--red);font:normal 12px Georgia,serif}
+#carvings span{align-items:baseline;row-gap:5px}
+#carvings button{align-self:start}
+#carvings button:first-child{grid-column:span 2;grid-row:span 2}
+#carvings button:first-child b{font-size:clamp(19px,2.4vw,30px)}
+#carvings button:first-child span{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+#carvings img{object-fit:contain}
+#carvings img:hover{outline:2px solid var(--red);outline-offset:2px}
+.wet{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2.1fr);gap:4vw;align-items:center}
+.wet p{color:var(--mut);max-width:29em}.wet select{padding:.46em .6em;border:1px solid var(--line);font:inherit;color:inherit;background:transparent;cursor:pointer}
+#split{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--mut)}
+#split img{display:block;position:absolute;inset:0;width:100%;height:100%}
+#under{clip-path:inset(0 50% 0 0)}
+#edge{position:absolute;width:2px;background:white;box-shadow:0 0 3px #222;top:0;bottom:0;left:50%}
+#position{width:100%;margin:12px 0 0;accent-color:var(--red);cursor:ew-resize}
+.foot{border-top:1px solid var(--line);padding:18px 0;color:var(--mut);font-size:12px;margin-top:38px}
+dialog{border:0;background:#101717;color:white;width:min(96vw,2560px);padding:0;margin:auto;max-height:98vh}
+dialog .sub a{color:var(--cream);font-size:13px}
+dialog :focus-visible{outline-color:var(--cream)}
+dialog::backdrop{background:#071211d9}dialog img{display:block;width:100%;max-height:82vh;object-fit:contain}
+dialog .sub{padding:9px 15px 13px;margin:0;flex-wrap:wrap;gap:6px}dialog .sub b{margin-right:auto}dialog .sub button{border:1px solid #ffffff70;padding:4px 13px}
+[hidden]{display:none!important}
+@media(max-width:1040px){body{padding:19px 4vw}main{grid-template-columns:1fr;gap:22px}aside{display:grid;grid-template-columns:1fr 1fr;gap:20px}#stops{margin:0}.images{grid-template-columns:repeat(2,1fr)}.title{align-items:start;flex-direction:column;gap:7px}nav{gap:10px 18px;font-size:13px}.foot{display:block}}
+@media(max-width:720px){.wet{grid-template-columns:1fr}aside{display:block}#stops{margin-top:16px}#stops button{padding:7px 0}}
+@media(max-width:570px){.images{grid-template-columns:1fr}header b,.label{font-size:10px}.sub{font-size:12px}.sub strong{font-size:14px}nav{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:6px 12px}nav button{font-size:13px}nav button span{font-size:11px}nav button:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:1em}dialog .sub b{width:100%}}
+@media(max-width:1040px){#carvings button:first-child{grid-row:span 1}}
+@media(max-width:570px){
+ header{align-items:start;gap:8px}header b{letter-spacing:.09em}
+ header div{display:grid;font-size:12px;text-align:right}
+ #carvings button:first-child{grid-column:span 1}
+ #carvings button:first-child span{border-top:0;padding-top:0;margin-top:0}
+ dialog img{max-height:70vh}
+ nav button:first-child{gap:7px;flex-wrap:wrap}
+}
+.origin{margin:38px 0 0;padding:19px 0 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px;line-height:1.9;display:block}
+.origin b{font-weight:500;letter-spacing:.12em}
+.origin p{margin:5px 0}
+.origin a{text-decoration:underline;text-underline-offset:3px}
+.origin+.foot{margin-top:18px}
+.controls{margin:13px 0 0;padding:11px 0;border-block:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.controls label,.controls select{font:inherit;color:var(--ink)}
+.controls label{display:flex;align-items:center;gap:9px}
+.controls select{background:var(--bg);padding:.32em .55em;border:1px solid var(--line);cursor:pointer}
+.controls button{padding:.3em .65em;border:1px solid var(--line);color:var(--ink);font:inherit}
+.controls button:hover{background:var(--ink);color:var(--bg)}
+.controls output{font:12px Consolas,ui-monospace,monospace;color:var(--ink);padding:0 4px}
+.controls .spec{margin-left:auto;font-size:12px;letter-spacing:.04em}
+.meta a{color:var(--red)}.meta{color:var(--mut);font-size:12px}
+#save{flex:none}.sub #measure{white-space:nowrap}
+#stops button[aria-current=true]{padding-left:8px;border-left:3px solid var(--red);background:#efe7d9}
+#stops button{padding-right:4px}
+#stops button b{overflow-wrap:anywhere}
+@media(max-width:570px){.controls{font-size:12px}.controls .spec{width:100%;margin:0}.controls label{margin-right:auto}.controls output{font-size:11px;padding:0}.controls button{padding:.32em .47em}.title p{font-size:12px}}
+@media(min-width:1041px){main>section{min-width:0;position:sticky;top:16px}}
+</style>
+</head>
+<body>
+<header><b>Oxford High Open &nbsp; / &nbsp; 05</b><div><a href="Oxford-Atlas.html">高街图册 ↗</a><a href="#stone">石雕图录 ↓</a><a href="Oxford-360.html">12 处全景 &nbsp; 360° ↗</a></div></header>
+<div class="title"><h1 lang="en">Oxford, <i>after rain</i></h1><p>雨后的牛津高街　·　Magdalen Bridge — Carfax</p></div>
+<nav aria-label="选择影片 · Film programme">
+<button>高街全程<span>The High　02′13″</span></button>
+<button>穿过学院门洞<span>Through the Gates　00′28″</span></button>
+<button>雨后六景<span>After Rain　00′48″</span></button>
+<button>从考试大楼到市场<span>School to Market　00′48″</span></button>
+<button>高街石雕<span>Stone Carving　00′32″</span></button>
+</nav>
+<main>
+<section>
+<video controls playsinline id="film" preload="metadata" poster="docs/images/bridge.jpg" aria-label="雨后的牛津高街 · Oxford High Street"></video>
+<div class="sub"><strong id="place" aria-live="polite"></strong><span id="measure"></span></div>
+<div class="controls" role="group" aria-label="播放速度与逐帧查看">
+<label>速度<select id="rate"><option value="0.5">0.5 ×</option><option value="0.75">0.75 ×</option><option value="1" selected>1 ×</option><option value="1.25">1.25 ×</option></select></label>
+<button id="minus" aria-label="暂停并查看上一帧">−1 帧</button><output id="frame" aria-live="off" aria-label="当前帧"></output><button id="plus" aria-label="暂停并查看下一帧">+1 帧</button>
+<span class="spec">1920 × 1080　/　32 fps　·　AI 辅助三维重建</span></div>
+<div class="sub"><small id="note"></small><a id="save" download>MP4 ↓</a></div>
+</section>
+<aside>
+<div><div class="label" id="label">Route · 从东向西</div>
+<svg id="map" viewBox="-900 -228 1030 440" role="img" aria-label="High Street 从东向西。地图上方为北，箭头表示镜头朝向。">
+<path id="town" fill="#d4cfc1" stroke="#bdb8aa" stroke-width=".75" fill-rule="evenodd"/>
+<path id="line" stroke="#fdfaf1" stroke-width="13" fill="none"/>
+<path id="trail" stroke="#993820" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g class="landmarks">
+<path d="M-731 -25L-795 -124 M-663 -42L-663 -189 M-593 -55L-600 -95 M-540 -70L-483 -172 M-350 -89L-319 -132 M-414 -69L-438 11 M-277 -50L-259 43 M-834 5V56 M0 104L-30 142"/>
+<circle cx="-731" cy="-25" r="7"/><circle cx="-663" cy="-42" r="7"/><circle cx="-593" cy="-55" r="7"/>
+<circle cx="-540" cy="-70" r="7"/><circle cx="-350" cy="-89" r="7"/><circle cx="-414" cy="-69" r="7"/>
+<circle cx="-277" cy="-50" r="7"/><circle cx="-834" cy="5" r="7"/><circle cy="104" r="7"/>
+<text x="-878" y="-132">Market</text>
+<text x="-712" y="-194">Lincoln</text>
+<text x="-650" y="-105">Brasenose</text>
+<text x="-545" y="-180">St Mary’s</text>
+<text x="-365" y="-138">Queen’s</text>
+<text x="-493" y="36">Univ</text>
+<text x="-315" y="70">Schools</text>
+<text x="-872" y="85">Carfax</text>
+<text x="-148" y="170" class="norm">Magdalen Bridge</text>
+<path d="M-533 -54L-584 63 M-87 68L-190 108 M-105 -1L-137 -111"/>
+<circle cx="-533" cy="-54" r="7"/><circle cx="-87" cy="68" r="7"/><circle cx="-105" cy="-1" r="7"/>
+<text x="-624" y="88">Oriel</text><text x="-256" y="132" class="norm">Danby Gate</text><text x="-212" y="-118" class="norm">Magdalen</text>
+</g>
+<path fill="#202d2c" d="M75 -149l-10 33 10 -7 10 7Z"/><text x="66" y="-158" class="norm">N</text>
+<path d="M-845 141v12h100v-12" stroke="#25352e" stroke-width="3" fill="none"/><text x="-829" y="182" class="norm">100 m</text>
+<g id="pointer"><circle r="26" fill="#923d2440"/><path d="M0 -44 L-14 -12 L14 -12 Z" fill="#923d24" stroke="#fffdf7" stroke-width="2"/><circle r="11" stroke="#fffff5" stroke-width="4" fill="#923d24"/></g>
+</svg>
+<small id="caption">点选章节跳转，箭头表示镜头朝向。</small><br>
+<small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="LICENSES/ODbL-1.0.txt">ODbL 1.0</a> · <a href="data/README.md">本版数据</a></small></div>
+<div id="stops" role="group" aria-label="章节 · Chapters"></div>
+</aside>
+</main>
+<section id="stone" class="gallery plates" aria-labelledby="plates-heading">
+<div class="kicker" lang="en">Architectural details　/　Plates 01–17</div>
+<div class="section-head"><div><h2 id="plates-heading" lang="en">Figures <i>on the High</i></h2>
+<p>牛津高街石雕图录　·　十七幅近景</p></div>
+<p>从街对面能看清门楼的轮廓，走近才看得见王冠的珠饰、衣袖的褶皱和石龛里的阴影。<br>点开图版，用左右方向键翻页。莫德林门的三件石雕和教堂门廊的花饰为原创设计。其余雕像也含艺术推定。</p></div>
+<div id="carvings" class="images"></div>
+</section>
+<section class="gallery">
+<div class="section-head"><h2>School to <i>market</i></h2><small>考试大楼至市场钟　·　12 个机位，点击放大</small></div>
+<div id="studies" class="images"></div>
+</section>
+<section class="gallery wet">
+<div><h2>After the shower</h2>
+<p>沿着双黄线看檐口和路灯的倒影。拖动滑块，比较同一机位、同一光照下的石材色泽与路面反射。</p>
+<label>左侧　<select id="state"><option value="dry">干燥 · Dry</option><option value="clearing">逐渐晾干 · Clearing</option></select></label>　右侧　刚停雨 · Wet
+</div>
+<div><div id="split"><img src="Surfaces/fresh.jpg" alt="刚停雨的高街"><img id="under" src="Surfaces/dry.jpg" alt="干燥的高街"><div id="edge"></div></div>
+<input id="position" type="range" min="0" max="100" value="50" aria-label="拖动分界线 · Compare surfaces"></div>
+</section>
+<section class="gallery">
+<div class="section-head"><h2>Street &amp; court</h2><small>从桥面、街角与学院内院看牛津</small></div>
+<div id="images" class="images"></div>
+</section>
+<aside class="origin" aria-label="创作来源"><b>创作缘起</b><p>本项目最初受 <a href="https://github.com/w1379/Edinburgh-Through-the-Lens" target="_blank" rel="noopener noreferrer" lang="en">w1379 · Edinburgh Through the Lens</a> 启发。牛津版第一份提示词改写自作者公开的<a href="https://github.com/w1379/Edinburgh-Through-the-Lens/blob/main/docs/prompt.md" target="_blank" rel="noopener noreferrer">爱丁堡提示词</a>。经作者许可，<a href="docs/prompt.md">牛津改写稿</a>随项目开源，采用 CC BY 4.0。</p></aside>
+<footer class="foot"><p>Oxford High Open contributors · 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">美术与声音 CC BY 4.0</a><br>Blender 外景重建。地点、尺寸和装饰含艺术推测。<br><a href="NOTICE.md">署名与分项许可</a>　<a href="LICENSE">代码 GPL-3.0-or-later</a>　<a href="docs/zh.md">使用说明</a>　<a href="data/guide.json" download>导览数据 JSON</a></p>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0<br>© Environment Agency copyright and/or database right 2022. All rights reserved.<br><a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a></p></footer>
+<dialog id="plate" aria-labelledby="name"><img id="full" alt=""><div class="sub"><b id="name" aria-live="polite"></b><a id="original" target="_blank" rel="noopener">原图 ↗</a><a id="atlas" target="_blank" rel="noopener">机位 ↗</a><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button><button id="close" autofocus>关闭</button></div></dialog>
+<script>
+'use strict';
+const db=__ROUTE_DATA__, $=id=>document.getElementById(id), video=$('film'), nav=document.querySelectorAll('nav button');
+$('town').setAttribute('d',db.blocks);
+for(const k of ['line','trail'])$(k).setAttribute('d',db.route);
+const carvings=[
+ ['danby','Danby Gateway','植物园的门龛'],
+ ['magdalen','Magdalen College','读书人与典籍'],
+ ['schools','Examination Schools','拱门上方的群像'],
+ ['viva','The viva','口试浮雕'],
+ ['caroline','Queen Caroline','卡罗琳王后'],
+ ['crown','The crown','王冠与权杖'],
+ ['mary','Mary II','玛丽二世'],
+ ['anne','Queen Anne','安妮女王'],
+ ['james','James II','詹姆斯二世'],
+ ['porch','St Mary’s south porch','圣母大学教堂南门廊'],
+ ['madonna','Madonna and Child','圣母子像'],
+ ['oriel','Oriel College','高街楼的上层壁龛'],
+ ['kings','The two kings','奥里尔学院的两位国王'],
+ ['allegory','Above the cornice','皇后学院的屋顶雕像'],
+ ['founder','The Earl of Danby','丹比伯爵半身像'],
+ ['dial','The dial maker','制盘师 · 原创'],
+ ['oxlip','Oxlip in a mandorla','花枝浮雕 · 原创']
+];
+const stoneChapters=[
+ ['Danby Gateway','植物园'],
+ ['Magdalen College','读书人'],
+ ['Examination Schools','口试浮雕'],
+ ['Queen Caroline','皇后学院'],
+ ['Mary II','拉德克利夫院'],
+ ['Queen Anne','大学学院主院'],
+ ['Madonna and Child','圣母大学教堂'],
+ ['Oriel College','高街楼']
+].map(([en,zh],j)=>[j*4,en,zh]);
+const studies=[
+ ['schools','Examination Schools','考试大楼'],
+ ['quad','Quadrangle','内院'],
+ ['mary','St Mary’s','圣母大学教堂'],
+ ['porch','South porch','南门廊'],
+ ['oriel','Oriel College','奥里尔学院'],
+ ['brasenose','Brasenose College','沿街立面'],
+ ['gate','Brasenose gate','学院门楼'],
+ ['lincoln','All Saints','林肯学院图书馆'],
+ ['market','New Parade','市场沿街店面'],
+ ['avenue','Avenue 3','三号入口'],
+ ['arcade','Market arcade','市场拱廊'],
+ ['clock','Market clock','市场钟']
+];
+const courts=[
+ ['bridge','Magdalen Bridge','桥面'],['queens','The Queen’s College','皇后学院'],
+ ['kerb','The High','路缘回望'],['screen','South screen','南侧门墙'],
+ ['court','Front Quad','前院'],['cloister','From the cloister','回廊'],
+ ['univ','University College','大学学院'],['entrance','North gate','北门'],
+ ['main','Main Quad','主院'],['aerial','College courts','俯瞰双院'],
+ ['carfax','Carfax','钟塔']
+];
+const movies=[
+ ['Oxford-Rain-32fps.mp4','images/bridge',db.chapters,'里程沿相机轨迹累计，高差以桥西低点为零。桥面保持模型原有高度。',null,4254,0],
+ ['Through-the-Gates.mp4','images/screen',[[0,'The Queen’s College','入前院'],[14,'University College','出北门']],'穿过皇后学院的南门，随后从大学学院主院走回高街。',db.gates,896,14],
+ ['After-Rain.mp4','images/kerb',[['Cherwell','切尔韦尔河'],['On the High','骑行者'],['Under the cupola','穹顶之下'],['Threshold','大学学院门洞'],['Queen’s Lane','皇后巷'],['St Martin','卡法克斯钟塔']].map(([en,zh],j)=>[8*j,en,zh]),'六段慢镜头，沿湿润的河岸、学院门洞和皇后巷，走到卡法克斯。',db.short,1536,8],
+ ['School-to-Market.mp4','images/schools',studies.map(([,en,zh],j)=>[j*4,en,zh]),'从考试大楼和内院出发，经过圣母大学教堂、奥里尔学院、布雷齐诺斯学院和诸圣堂，最后从三号入口走进市场。',db.west,1536,4],
+ ['Stone-Carving.mp4','carvings/danby',stoneChapters,'从植物园石门到奥里尔学院。莫德林门的读书人、制盘师和花枝，以及教堂门廊的麦穗石瓶均为本项目创作。',db.carving,1024,4]
+];
+const labels=['Route · 从东向西','Two passages · 门洞与庭院','Six views · 雨后短片','Twelve views · 街景与市场','Eight studies · 石雕机位'];
+let mode=0,idx=-1,rate=1;
+function clock(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function update(time){
+ const sec=Math.max(0,Number.isFinite(time)?time:video.currentTime||0),marks=movies[mode][2];
+ let n=0;
+ while(n+1<marks.length&&sec+1e-6>=marks[n+1][0])n++;
+ if(n!==idx){
+   idx=n;
+   Array.from($('stops').children).forEach((b,i)=>b.setAttribute('aria-current',String(i===n)));
+   $('place').textContent=marks[n][1]+'　'+marks[n][2];
+ }
+ const [, , , , poses,count,cut]=movies[mode];
+ const frame=Math.max(0,Math.min(count-1,Math.floor(sec*32+.0001)));
+ $('frame').textContent=String(frame+1).padStart(4,'0')+' / '+count;
+ // Only the arrow interpolates. Never blend two shots across a cut.
+ const track=poses||db.path;
+ const row=Math.min(track.length-1,Math.floor(frame/4));
+ const left=track[row],right=track[Math.min(row+1,track.length-1)];
+ const t0=poses?(left[0]-1)/32:left[0],t1=poses?(right[0]-1)/32:right[0];
+ const same=!cut||Math.floor(t0/cut)===Math.floor(t1/cut);
+ const f=t1>t0&&same?Math.max(0,Math.min(1,(sec-t0)/(t1-t0))):0;
+ const lerp=k=>left[k]+(right[k]-left[k])*f;
+ const x=lerp(1),y=lerp(2),j=poses?3:5;
+ const a=left[j]+((right[j]-left[j]+540)%360-180)*f;
+ $('measure').textContent=poses?clock(sec)+' / '+clock(count/32):
+   Math.round(lerp(3))+' m　/　+'+Math.max(0,lerp(4)).toFixed(1)+' m';
+ $('pointer').setAttribute('transform','translate('+x+' '+y+') rotate('+a+')');
+}
+function setMode(i){
+ mode=i;idx=-1;video.pause();
+ const [file,poster,marks,description]=movies[i];
+ video.poster='docs/'+poster+'.jpg';video.src=file;video.currentTime=0;
+ video.defaultPlaybackRate=video.playbackRate=rate;
+ video.setAttribute('aria-label',nav[i].textContent);
+ $('save').href=file;$('note').textContent=description;$('stops').replaceChildren();
+ nav.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ $('caption').textContent='点选下方章节跳转。箭头表示镜头朝向。';
+ $('label').textContent=labels[i];
+ marks.forEach(([t,name,label])=>{
+   const b=document.createElement('button');
+   b.innerHTML='<span>'+clock(t)+'</span><b>'+name+'</b><span>'+label+'</span>';
+   b.onclick=()=>{video.currentTime=t;video.play().catch(()=>{});update()};
+   $('stops').append(b);
+ });
+ update();
+}
+nav.forEach((b,i)=>b.onclick=()=>setMode(i));
+$('rate').onchange=()=>{rate=Number($('rate').value);video.defaultPlaybackRate=video.playbackRate=rate};
+function step(delta){
+ video.pause();
+ const frame=Math.floor(video.currentTime*32+.0001);
+ const n=Math.max(0,Math.min(movies[mode][5]-1,frame+delta));
+ video.currentTime=n/32;
+ update(n/32);
+}
+$('minus').onclick=()=>step(-1);
+$('plus').onclick=()=>step(1);
+video.ontimeupdate=video.onseeking=video.onseeked=update;
+video.onloadedmetadata=()=>{video.playbackRate=rate;update()};
+if(video.requestVideoFrameCallback){
+ const paint=(stamp,meta)=>{
+  if(!video.paused&&!video.seeking)update(meta.mediaTime);
+  video.requestVideoFrameCallback(paint);
+ };
+ video.requestVideoFrameCallback(paint);
+}
+video.onerror=()=>{$('note').textContent='请将影片与页面放在同一目录，或直接打开对应的 MP4。'};
+const photos=[...carvings,...studies,...courts];
+const source=i=>'docs/'+(i<carvings.length?'carvings/':'images/')+photos[i][0]+'.jpg';
+let photo=0;
+function showPhoto(i){
+ photo=(i+photos.length)%photos.length;
+ const [,en,zh]=photos[photo];
+ $('full').src=source(photo);$('full').alt=en+' · '+zh;
+ $('original').href=source(photo);
+ $('atlas').href='Oxford-Atlas.html#'+source(photo).slice(5,-4);
+ $('name').textContent=String(photo+1).padStart(2,'0')+' / '+photos.length+'　'+en+'　'+zh;
+}
+photos.forEach(([key,en,zh],i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+source(i)+'"><span><b lang="en" data-number="'+String(i+1).padStart(2,'0')+'">'+en+'</b><small>'+zh+'</small></span>';
+ b.setAttribute('aria-haspopup','dialog');
+ b.onclick=()=>{video.pause();showPhoto(i);$('plate').showModal()};
+ $(i<carvings.length?'carvings':i<carvings.length+studies.length?'studies':'images').append(b);
+});
+$('prev').onclick=()=>showPhoto(photo-1);
+$('next').onclick=()=>showPhoto(photo+1);
+$('close').onclick=()=>$('plate').close();
+$('plate').onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(photo+(e.key==='ArrowRight'?1:-1))}
+};
+$('position').oninput=()=>{
+ const v=Number($('position').value);
+ $('under').style.clipPath='inset(0 '+(100-v)+'% 0 0)';
+ $('edge').style.left=v+'%';
+};
+$('state').onchange=()=>{
+ const dry=$('state').value==='dry';
+ $('under').src=dry?'Surfaces/dry.jpg':'Surfaces/clearing.jpg';
+ $('under').alt=dry?'干燥的高街':'正在晾干的高街';
+};
+setMode(0);
+</script></body></html>

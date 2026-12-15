@@ -1,0 +1,30 @@
+# Generated files and local state
+__pycache__/
+*.py[cod]
+*.blend
+*.blend[0-9]*
+*.wav
+*.mp4
+*.png
+*.zip
+/Oxford-360.html
+/index.html
+*.log
+*.tmp
+proofs/
+Plates/
+Prints/
+Surfaces/
+MEDIA-SHA256SUMS
+dist/
+build/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Only reviewed images listed in the manifest belong in ref/.
+ref/west.jpg
+ref/snow.jpg
+ref/assets.json
