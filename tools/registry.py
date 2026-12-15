@@ -30,7 +30,7 @@ def source():
         scene_signature stream_audit tour verify walk weather west_stills'''.split())
     files.update('tools/'+f for f in 'atlas.html test_browser.cjs test_walk.cjs tour.html walk.html'.split())
     files.update('docs/'+key+'.md' for key in '''
-        carving elevation prompt provenance release review-zh short validation west zh'''.split())
+        carving elevation prompt provenance release review-en review-zh short validation west zh'''.split())
     files.update('docs/images/'+key+'.jpg' for key in JPG_KEYS)
     files.update('docs/carvings/'+key+'.jpg' for key in CARVINGS)
     files.update('data/'+f for f in DATA+['anchors.json','guide.json','README.md'])

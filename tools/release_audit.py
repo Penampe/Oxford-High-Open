@@ -62,7 +62,7 @@ def check():
     names=listed('SHA256SUMS')
     require(names==source(),'Source file list differs from registry: '+str(sorted(names^source())))
     expected=names|{'SHA256SUMS'}
-    require({'LICENSE','NOTICE.md','docs/review-zh.md','docs/carving.md','tools/release_audit.py',
+    require({'LICENSE','NOTICE.md','docs/review-en.md','docs/review-zh.md','docs/carving.md','tools/release_audit.py',
              'ref/oxford.osm','ref/west.osm','ref/elevation.npz'}<=expected,'Source coverage')
     for folder,num in [('images',23),('carvings',17)]:
         require(sum(f.startswith('docs/'+folder+'/') and f.endswith('.jpg') for f in expected)==num,folder)
@@ -91,7 +91,7 @@ def check():
                 require(wav.getnchannels()==2 and wav.getsampwidth()==2 and
                         abs(wav.getnframes()/wav.getframerate()-seconds)<.001,name)
     origin='https://github.com/w1379/Edinburgh-Through-the-Lens'
-    for rel in ['README.md','NOTICE.md','docs/zh.md','docs/provenance.md','docs/review-zh.md','docs/prompt.md']:
+    for rel in ['README.md','NOTICE.md','docs/zh.md','docs/provenance.md','docs/review-en.md','docs/review-zh.md','docs/prompt.md']:
         text=(root/rel).read_text('utf8')
         require('('+origin+')' in text and '('+origin+'/blob/main/docs/prompt.md)' in text,rel)
         if rel!='docs/prompt.md':require('prompt.md)' in text.replace(origin+'/blob/main/docs/prompt.md',''),rel+' needs Oxford credit')

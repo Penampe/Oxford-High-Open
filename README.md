@@ -1,12 +1,12 @@
 # Oxford High Open
 
-**Magdalen Bridge to Carfax, after rain** · Blender 5.3 · 0.5.0-rc.1 · [中文导览](docs/zh.md) · [Camera atlas](Oxford-Atlas.html) · [创作提示词](docs/prompt.md) · [Reuse and credits](NOTICE.md)
+**Magdalen Bridge to Carfax, after rain** · Blender 5.3 · 0.5.0-rc.1 · [中文导览](docs/zh.md) · [Camera atlas](Oxford-Atlas.html) · [创作提示词](docs/prompt.md) · [Rights review](docs/review-en.md) · [中文审查记录](docs/review-zh.md) · [Reuse and credits](NOTICE.md)
 
 ![Rain on the High, looking west from Magdalen Bridge](docs/images/bridge.jpg)
 
 Cross the Cherwell towards Magdalen’s Great Tower. The High curves past the Examination Schools, the gates of The Queen’s and University colleges, St Mary’s and Brasenose. At the Covered Market, a low passage opens into a line of warm shops. The continuous camera stays on the street all the way to Carfax.
 
-This is an editable, AI-assisted interpretation of roughly **921 metres** of Oxford. The roads, river, colleges, shops and courts share one coordinate system. The street grade uses open elevation data. Architectural proportions, access, interiors, people and weather are artistic estimates. The market stock, the reader, dial maker, oxlip panel and the wheat urns on the church porch are inventions. See the [model notes](docs/carving.md) before using a detail as historical evidence.
+This editable model follows roughly **921 metres** of Oxford’s High Street. We used **6.3 Astra** for AI assistance with programming and creative work. The roads, river, colleges, shops and courts share one coordinate system. The street grade uses open elevation data. Architectural proportions, access, interiors, people and weather are artistic estimates. The market stock, the reader, dial maker, oxlip panel and the wheat urns on the church porch are inventions. See the [model notes](docs/carving.md) before using a detail as historical evidence.
 
 ## First visit
 
@@ -65,7 +65,7 @@ Choose `high`, `gates`, `short`, `west` or `stone`. Pass `--ffmpeg PATH` or `--f
 
 ## Reuse
 
-Software, including the viewers, is [GPL-3.0-or-later](LICENSE). Original artwork, audio, writing and the adapted brief are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where rights are held. Poly Haven assets are CC0. See [NOTICE](NOTICE.md) for the components, attribution and scope, [provenance](docs/provenance.md) for source records, and [中文审查记录](docs/review-zh.md) for the treatment of historical and modern features.
+Software, including the viewers, is [GPL-3.0-or-later](LICENSE). Original artwork, audio, writing and the adapted brief are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where rights are held. Poly Haven assets are CC0. See [NOTICE](NOTICE.md) for the components, attribution and scope, [provenance](docs/provenance.md) for source records, and the rights review in [English](docs/review-en.md) or [中文](docs/review-zh.md) for the treatment of historical and modern features.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The [corresponding geographic data and generation method](data/README.md) ship in both editions. Keep a working offer for the matching data with separately published media.
 

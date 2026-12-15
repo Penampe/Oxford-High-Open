@@ -89,23 +89,23 @@ dialog::backdrop{background:#0812159c}dialog h2{font:28px Georgia,serif;margin:0
 <div id="switch"><button id="prev" aria-label="上一站 · Previous">‹　上一站</button><button id="list" aria-controls="nav" aria-expanded="false">十二处全景　⌃</button><button id="next" aria-label="下一站 · Next">下一站　›</button></div>
 </section>
 <footer><div>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0<br>© Environment Agency copyright and/or database right 2022. All rights reserved. · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL 3.0</a></div><div>Oxford High Open contributors &nbsp; · &nbsp; 2026 &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by/4.0/">美术与声音 CC BY 4.0</a> · 播放器 GPL-3.0-or-later</div></footer>
-<dialog id="info"><h2>Oxford High Open</h2><p>从莫德林桥向西，沿高街走到卡法克斯。十二处全景全部来自同一个 Blender 工程。画面由 AI 辅助创作，部分立面、雕塑和商铺为艺术推定。网页提供固定位置的球形全景，完整空间可在工程内自由行走。</p><p>本项目最初受 <a href="https://github.com/w1379/Edinburgh-Through-the-Lens" target="_blank" rel="noopener noreferrer" lang="en">w1379 · Edinburgh Through the Lens</a> 启发。牛津版第一份提示词改写自作者公开的<a href="https://github.com/w1379/Edinburgh-Through-the-Lens/blob/main/docs/prompt.md" target="_blank" rel="noopener noreferrer">爱丁堡提示词</a>。经作者许可，<a href="docs/prompt.md">牛津改写稿</a>随项目开源，采用 CC BY 4.0。</p><p>拖动鼠标或手指环视。用方向键旋转，按 + 和 − 变焦，按 0 复位。数字 1 至 9 直达前九站，A、B、C 直达第 10 至 12 站。按 [ 或 ] 逐站移动。环境声由雨滴、街道底噪、脚步和钟声合成。</p><p lang="en">Drag to look around. Use [ and ] to change stops, + and − to zoom, or 0 to reset. Select 1–9 or A–C to jump to a view.</p><p>页面和生成器按 GPL-3.0-or-later 授权。独立美术及声音在可授权范围内采用 CC BY 4.0。地图、测绘与 CC0 材料保留各自许可。请随页保留<a href="NOTICE.md">署名说明</a>与<a href="data/README.md">同版地理数据</a>。<a href="index.html">影片导览</a>　<a href="Oxford-Atlas.html">高街图册</a></p><form method="dialog"><button>返回街道</button></form></dialog>
+<dialog id="info"><h2>Oxford High Open</h2><p>从 Magdalen Bridge 出发，沿 High Street 向西走到 Carfax。十二处全景全部来自同一个 Blender 工程。项目使用 AI 模型 6.3 Astra 辅助编程和创作。部分立面、雕塑和商铺为艺术推定。网页提供固定位置的球形全景，完整空间可在工程内自由行走。</p><p>本项目最初受 <a href="https://github.com/w1379/Edinburgh-Through-the-Lens" target="_blank" rel="noopener noreferrer" lang="en">w1379 · Edinburgh Through the Lens</a> 启发。牛津版第一份提示词改写自作者公开的<a href="https://github.com/w1379/Edinburgh-Through-the-Lens/blob/main/docs/prompt.md" target="_blank" rel="noopener noreferrer">爱丁堡提示词</a>。经作者许可，<a href="docs/prompt.md">牛津改写稿</a>随项目开源，采用 CC BY 4.0。</p><p>拖动鼠标或手指环视。用方向键旋转，按 + 和 − 变焦，按 0 复位。数字 1 至 9 直达前九站，A、B、C 直达第 10 至 12 站。按 [ 或 ] 逐站移动。环境声由雨滴、街道底噪、脚步和钟声合成。</p><p lang="en">Drag to look around. Use [ and ] to change stops, + and − to zoom, or 0 to reset. Select 1–9 or A–C to jump to a view.</p><p>页面和生成器按 GPL-3.0-or-later 授权。独立美术及声音在可授权范围内采用 CC BY 4.0。地图、测绘与 CC0 材料保留各自许可。请随页保留<a href="NOTICE.md">署名说明</a>与<a href="data/README.md">同版地理数据</a>。<a href="docs/review-zh.md">中文审查记录</a>　<a href="docs/review-en.md" lang="en">Rights review</a>　<a href="index.html">影片导览</a>　<a href="Oxford-Atlas.html">高街图册</a></p><form method="dialog"><button>返回街道</button></form></dialog>
 <script>
 'use strict';
 const pics=__PANORAMAS__, sound='__SOUND__';
 const places=[
- ['Magdalen Bridge','莫德林桥','隔着切尔韦尔河望向学院大塔',.135],
- ['Examination Schools','考试大楼','从高街看杰克逊设计的拱形门廊与石格高窗',.31],
- ['The Queen’s College','皇后学院','从街南望向弧顶门楼和石砌屏墙',.25],
- ['Front Quad','皇后学院前院','穿过门厅，抬头看北面的门廊与钟楼',.24],
- ['University College','大学学院','转向街南的主门、凸窗和曲线山墙',.24],
- ['Main Quad','大学学院主院','从院内回望通往 High Street 的拱门',.21],
- ['University Church of St Mary','圣母大学教堂','沿教堂南立面寻找扭柱门廊和尖塔',.355],
- ['Brasenose College','布雷齐诺斯学院','七座山墙和凸窗分列塔门两侧',.318],
- ['All Saints','林肯学院图书馆','在图尔街口看旧教堂的柱廊、石栏与尖塔',.343],
- ['New Parade','市场街面','沿店铺门楣寻找通向室内市场的入口',.174],
- ['Covered Market','市场内廊','循着屋架望向第三通道深处的钟',.119],
- ['Carfax','卡法克斯','行程西端的街道交汇处与钟塔',.22]];
+ ['Magdalen Bridge','桥上西望','隔着 River Cherwell 望向 Magdalen College 的 Great Tower',.135],
+ ['Examination Schools','拱门与高窗','从 High Street 看石砌门廊与成组的窗棂',.31],
+ ['The Queen’s College','圆顶门楼','从街南望向弧顶门楼和石砌屏墙',.25],
+ ['Front Quad','前院钟楼','穿过 The Queen’s College 门厅，向北看门廊与钟楼',.24],
+ ['University College','北门与山墙','转向街南的主门、凸窗和曲线山墙',.24],
+ ['Main Quad','院内回望','从 University College 院内回望通往 High Street 的拱门',.21],
+ ['St Mary’s','扭柱门廊','沿教堂南面寻找扭柱门廊和屋顶后的尖塔',.355],
+ ['Brasenose College','临街立面','七座山墙和凸窗分列塔门两侧',.318],
+ ['All Saints’ Church','旧教堂与图书馆','站在 Turl Street 街口看 Lincoln College Library 的柱廊和尖塔',.343],
+ ['New Parade','市场街面','沿店铺门楣寻找通向 Covered Market 的入口',.174],
+ ['Covered Market','市场内廊','循着屋架望向 Avenue 3 深处的钟',.119],
+ ['Carfax','十字路口','向西望去，能看到钟塔的蓝色表盘',.22]];
 const shortcuts='123456789abc',num=i=>String(i+1).padStart(2,'0');
 const $=id=>document.getElementById(id),canvas=$('view'),gl=canvas.getContext('webgl',{alpha:false,antialias:false});
 let x=0,y=.15,f=78,spot=0,pointer=null,program,tex,uniform;

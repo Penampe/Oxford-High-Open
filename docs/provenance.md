@@ -1,6 +1,6 @@
 # Provenance and scope of review
 
-Reviewed 14 December 2026 for 0.5.0-rc.1. AI assistance was used to develop the procedural scene, scripts and text. This inventory covers the named edition. It records provenance and the limits of the checks.
+Reviewed 14 December 2026 for 0.5.0-rc.1. We used 6.3 Astra for AI assistance with the procedural scene, scripts and writing. This inventory covers the named edition. For the design decisions and limits of the rights review, see [English](review-en.md) or [中文](review-zh.md).
 
 ## Origins of the project
 

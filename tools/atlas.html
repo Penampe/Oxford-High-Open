@@ -108,13 +108,13 @@ dialog .row{padding:8px 18px;font-size:13px}dialog button:hover,dialog a:hover{c
 <dl><div><dt>焦距 · Lens</dt><dd id="lens"></dd></div><div><dt>朝向 · Heading</dt><dd id="heading"></dd></div>
 <div><dt>俯仰角 · Pitch</dt><dd id="pitch"></dd></div><div><dt>场景 / 帧 · Source</dt><dd id="pose"></dd></div>
 <div id="coords"><dt>本地坐标 · X Y Z　(m)</dt><dd id="xyz"></dd></div></dl>
-<details class="help"><summary>怎样在工程里找到这个机位</summary><p>01 表示主场景，05 表示从考试大楼到市场的场景，斜杠后是帧号。标有 plates 的近景由 <a href="tools/carvings.py">carvings.py</a> 以镜头轨迹中点生成。俯仰角对应光轴，镜头移轴量另见机位数据。</p><p>箭头以正北为 0° 顺时针旋转。坐标原点与地面高度均取自模型。点图放大，用左右键翻页，按 Esc 退出放大。</p></details>
+<details class="help"><summary>怎样在工程里找到这个机位</summary><p>01 表示主场景，05 表示从 Examination Schools 到 Covered Market 的场景，斜杠后是帧号。标有 plates 的近景由 <a href="tools/carvings.py">carvings.py</a> 以镜头轨迹中点生成。俯仰角对应光轴，镜头移轴量另见机位数据。</p><p>箭头以正北为 0° 顺时针旋转。坐标原点与地面高度均取自模型。点图放大，用左右键翻页，按 Esc 退出放大。</p></details>
 </div>
 </aside>
 </main>
 <section id="guide"><div class="legend">From bridge to tower　/　地点索引<a href="docs/zh.md">工程导览 ↗</a></div><div id="sections"></div></section>
-<div id="about">图版均由同一份 Blender 模型渲染，包含艺术推定和原创替换。详见<a href="docs/carving.md">石雕说明</a>。本项目最初受 <a href="https://github.com/w1379/Edinburgh-Through-the-Lens">w1379 · Edinburgh Through the Lens</a> 启发。首份创作指令改写自作者的<a href="https://github.com/w1379/Edinburgh-Through-the-Lens/blob/main/docs/prompt.md">爱丁堡提示词</a>，<a href="docs/prompt.md">牛津改写稿</a>经许可随项目开源。</div>
-<footer><p>Oxford High Open contributors · 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">独立美术与文字 CC BY 4.0</a><br><a href="LICENSE">代码 GPL-3.0-or-later</a>　<a href="NOTICE.md">署名与分项许可</a>　<a href="data/README.md">对应地理数据</a></p>
+<div id="about">项目使用 AI 模型 6.3 Astra 辅助编程和创作。图版均由同一份 Blender 模型渲染，包含艺术推定和原创替换。详见<a href="docs/carving.md">石雕说明</a>。本项目最初受 <a href="https://github.com/w1379/Edinburgh-Through-the-Lens">w1379 · Edinburgh Through the Lens</a> 启发。首份创作指令改写自作者的<a href="https://github.com/w1379/Edinburgh-Through-the-Lens/blob/main/docs/prompt.md">爱丁堡提示词</a>，<a href="docs/prompt.md">牛津改写稿</a>经许可随项目开源。</div>
+<footer><p>Oxford High Open contributors · 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">独立美术与文字 CC BY 4.0</a><br><a href="LICENSE">代码 GPL-3.0-or-later</a>　<a href="NOTICE.md">署名与分项许可</a>　<a href="docs/review-zh.md">中文审查记录</a>　<a href="docs/review-en.md" lang="en">Rights review</a>　<a href="data/README.md">对应地理数据</a></p>
 <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL 1.0<br>© Environment Agency copyright and/or database right 2022. All rights reserved.<br><a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a></p></footer>
 <dialog id="detail"><img id="large" alt=""><div class="row"><button id="back" aria-label="上一幅">←</button><span id="cr"></span><button id="forward" aria-label="下一幅">→</button><a id="file" target="_blank" rel="noopener">原图 ↗</a><button id="close" autofocus>关闭</button></div></dialog>
 <noscript>请启用本地 JavaScript 来切换图版。也可以直接查看 docs/images 和 docs/carvings 内的 JPEG。</noscript>

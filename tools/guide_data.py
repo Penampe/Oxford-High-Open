@@ -39,9 +39,9 @@ def compose(tables):
     chapter=[
         (-83,'Magdalen Bridge','桥面'),(-22,'Magdalen College','大塔'),
         (86,'Rose Lane','花园'),(161,'Longwall Street','东门'),
-        (237,'Examination Schools','考试大楼'),(308,'The Queen’s College','皇后学院'),
-        (382,'University College','大学学院'),(505,'St Mary’s','圣母大学教堂'),
-        (576,'Brasenose College','学院门楼'),(648,'Lincoln College Library','诸圣堂'),
+        (237,'Examination Schools','北门群像'),(308,'The Queen’s College','圆顶门楼'),
+        (382,'University College','北门'),(505,'St Mary’s','南门廊'),
+        (576,'Brasenose College','学院门楼'),(648,'Lincoln College Library','旧教堂尖塔'),
         (722,'Covered Market','市场入口'),(790,'Carfax','钟塔')]
     parts=[]
     for s,name,text in chapter:

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added the [English rights review](docs/review-en.md) alongside the [Chinese original](docs/review-zh.md). Both cover the 0.5.0-rc.1 edition.
+- Kept Oxford place names in English in the Chinese guide and offline viewers. The project credits now name 6.3 Astra as the AI model used for programming and creative assistance.
+
 ## 0.5.0-rc.1 — 2026-12-14
 
 - Included the [Oxford prompt adaptation](docs/prompt.md) with permission and credit to [w1379](https://github.com/w1379/Edinburgh-Through-the-Lens). Retained upstream and coordinate-grid notices. Added a [component review](docs/review-zh.md).

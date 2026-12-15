@@ -116,7 +116,7 @@ dialog .sub{padding:9px 15px 13px;margin:0;flex-wrap:wrap;gap:6px}dialog .sub b{
 <button>高街全程<span>The High　02′13″</span></button>
 <button>穿过学院门洞<span>Through the Gates　00′28″</span></button>
 <button>雨后六景<span>After Rain　00′48″</span></button>
-<button>从考试大楼到市场<span>School to Market　00′48″</span></button>
+<button>从学院区到市场<span>School to Market　00′48″</span></button>
 <button>高街石雕<span>Stone Carving　00′32″</span></button>
 </nav>
 <main>
@@ -166,11 +166,11 @@ dialog .sub{padding:9px 15px 13px;margin:0;flex-wrap:wrap;gap:6px}dialog .sub b{
 <div class="kicker" lang="en">Architectural details　/　Plates 01–17</div>
 <div class="section-head"><div><h2 id="plates-heading" lang="en">Figures <i>on the High</i></h2>
 <p>牛津高街石雕图录　·　十七幅近景</p></div>
-<p>从街对面能看清门楼的轮廓，走近才看得见王冠的珠饰、衣袖的褶皱和石龛里的阴影。<br>点开图版，用左右方向键翻页。莫德林门的三件石雕和教堂门廊的花饰为原创设计。其余雕像也含艺术推定。</p></div>
+<p>从街对面能看清门楼的轮廓，走近才看得见王冠的珠饰、衣袖的褶皱和石龛里的阴影。<br>点开图版，用左右方向键翻页。Bodley and Garner Gate 的三件石雕和 St Mary’s 南门廊的花饰为原创设计。其余雕像也含艺术推定。</p></div>
 <div id="carvings" class="images"></div>
 </section>
 <section class="gallery">
-<div class="section-head"><h2>School to <i>market</i></h2><small>考试大楼至市场钟　·　12 个机位，点击放大</small></div>
+<div class="section-head"><h2>School to <i>market</i></h2><small>从临街门廊到市场吊钟　·　12 个机位，点击放大</small></div>
 <div id="studies" class="images"></div>
 </section>
 <section class="gallery wet">
@@ -185,8 +185,8 @@ dialog .sub{padding:9px 15px 13px;margin:0;flex-wrap:wrap;gap:6px}dialog .sub b{
 <div class="section-head"><h2>Street &amp; court</h2><small>从桥面、街角与学院内院看牛津</small></div>
 <div id="images" class="images"></div>
 </section>
-<aside class="origin" aria-label="创作来源"><b>创作缘起</b><p>本项目最初受 <a href="https://github.com/w1379/Edinburgh-Through-the-Lens" target="_blank" rel="noopener noreferrer" lang="en">w1379 · Edinburgh Through the Lens</a> 启发。牛津版第一份提示词改写自作者公开的<a href="https://github.com/w1379/Edinburgh-Through-the-Lens/blob/main/docs/prompt.md" target="_blank" rel="noopener noreferrer">爱丁堡提示词</a>。经作者许可，<a href="docs/prompt.md">牛津改写稿</a>随项目开源，采用 CC BY 4.0。</p></aside>
-<footer class="foot"><p>Oxford High Open contributors · 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">美术与声音 CC BY 4.0</a><br>Blender 外景重建。地点、尺寸和装饰含艺术推测。<br><a href="NOTICE.md">署名与分项许可</a>　<a href="LICENSE">代码 GPL-3.0-or-later</a>　<a href="docs/zh.md">使用说明</a>　<a href="data/guide.json" download>导览数据 JSON</a></p>
+<aside class="origin" aria-label="创作来源"><b>创作缘起</b><p>项目使用 AI 模型 6.3 Astra 辅助编程和创作。本项目最初受 <a href="https://github.com/w1379/Edinburgh-Through-the-Lens" target="_blank" rel="noopener noreferrer" lang="en">w1379 · Edinburgh Through the Lens</a> 启发。牛津版第一份提示词改写自作者公开的<a href="https://github.com/w1379/Edinburgh-Through-the-Lens/blob/main/docs/prompt.md" target="_blank" rel="noopener noreferrer">爱丁堡提示词</a>。经作者许可，<a href="docs/prompt.md">牛津改写稿</a>随项目开源，采用 CC BY 4.0。</p></aside>
+<footer class="foot"><p>Oxford High Open contributors · 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">美术与声音 CC BY 4.0</a><br>Blender 外景重建。地点、尺寸和装饰含艺术推测。<br><a href="NOTICE.md">署名与分项许可</a>　<a href="LICENSE">代码 GPL-3.0-or-later</a>　<a href="docs/zh.md">中文导览</a>　<a href="docs/review-zh.md">中文审查记录</a>　<a href="docs/review-en.md" lang="en">Rights review</a>　<a href="data/guide.json" download>导览数据 JSON</a></p>
 <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0<br>© Environment Agency copyright and/or database right 2022. All rights reserved.<br><a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a></p></footer>
 <dialog id="plate" aria-labelledby="name"><img id="full" alt=""><div class="sub"><b id="name" aria-live="polite"></b><a id="original" target="_blank" rel="noopener">原图 ↗</a><a id="atlas" target="_blank" rel="noopener">机位 ↗</a><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button><button id="close" autofocus>关闭</button></div></dialog>
 <script>
@@ -204,11 +204,11 @@ const carvings=[
  ['mary','Mary II','玛丽二世'],
  ['anne','Queen Anne','安妮女王'],
  ['james','James II','詹姆斯二世'],
- ['porch','St Mary’s south porch','圣母大学教堂南门廊'],
+ ['porch','St Mary’s south porch','扭柱与麦穗石瓶'],
  ['madonna','Madonna and Child','圣母子像'],
  ['oriel','Oriel College','高街楼的上层壁龛'],
- ['kings','The two kings','奥里尔学院的两位国王'],
- ['allegory','Above the cornice','皇后学院的屋顶雕像'],
+ ['kings','The two kings','Oriel College 的两位国王'],
+ ['allegory','Above the cornice','The Queen’s College 的屋顶雕像'],
  ['founder','The Earl of Danby','丹比伯爵半身像'],
  ['dial','The dial maker','制盘师 · 原创'],
  ['oxlip','Oxlip in a mandorla','花枝浮雕 · 原创']
@@ -217,40 +217,40 @@ const stoneChapters=[
  ['Danby Gateway','植物园'],
  ['Magdalen College','读书人'],
  ['Examination Schools','口试浮雕'],
- ['Queen Caroline','皇后学院'],
- ['Mary II','拉德克利夫院'],
- ['Queen Anne','大学学院主院'],
- ['Madonna and Child','圣母大学教堂'],
+ ['Queen Caroline','圆顶下的王后像'],
+ ['Mary II','Radcliffe Quad'],
+ ['Queen Anne','Main Quad'],
+ ['Madonna and Child','St Mary’s'],
  ['Oriel College','高街楼']
 ].map(([en,zh],j)=>[j*4,en,zh]);
 const studies=[
- ['schools','Examination Schools','考试大楼'],
+ ['schools','Examination Schools','临街门廊'],
  ['quad','Quadrangle','内院'],
- ['mary','St Mary’s','圣母大学教堂'],
+ ['mary','St Mary’s','尖塔'],
  ['porch','South porch','南门廊'],
- ['oriel','Oriel College','奥里尔学院'],
+ ['oriel','Oriel College','凸窗与雕像'],
  ['brasenose','Brasenose College','沿街立面'],
  ['gate','Brasenose gate','学院门楼'],
- ['lincoln','All Saints','林肯学院图书馆'],
+ ['lincoln','Lincoln College Library','旧教堂尖塔'],
  ['market','New Parade','市场沿街店面'],
  ['avenue','Avenue 3','三号入口'],
  ['arcade','Market arcade','市场拱廊'],
  ['clock','Market clock','市场钟']
 ];
 const courts=[
- ['bridge','Magdalen Bridge','桥面'],['queens','The Queen’s College','皇后学院'],
+ ['bridge','Magdalen Bridge','桥面'],['queens','The Queen’s College','圆顶门楼'],
  ['kerb','The High','路缘回望'],['screen','South screen','南侧门墙'],
  ['court','Front Quad','前院'],['cloister','From the cloister','回廊'],
- ['univ','University College','大学学院'],['entrance','North gate','北门'],
+ ['univ','University College','沿街立面'],['entrance','North gate','北门'],
  ['main','Main Quad','主院'],['aerial','College courts','俯瞰双院'],
  ['carfax','Carfax','钟塔']
 ];
 const movies=[
  ['Oxford-Rain-32fps.mp4','images/bridge',db.chapters,'里程沿相机轨迹累计，高差以桥西低点为零。桥面保持模型原有高度。',null,4254,0],
- ['Through-the-Gates.mp4','images/screen',[[0,'The Queen’s College','入前院'],[14,'University College','出北门']],'穿过皇后学院的南门，随后从大学学院主院走回高街。',db.gates,896,14],
- ['After-Rain.mp4','images/kerb',[['Cherwell','切尔韦尔河'],['On the High','骑行者'],['Under the cupola','穹顶之下'],['Threshold','大学学院门洞'],['Queen’s Lane','皇后巷'],['St Martin','卡法克斯钟塔']].map(([en,zh],j)=>[8*j,en,zh]),'六段慢镜头，沿湿润的河岸、学院门洞和皇后巷，走到卡法克斯。',db.short,1536,8],
- ['School-to-Market.mp4','images/schools',studies.map(([,en,zh],j)=>[j*4,en,zh]),'从考试大楼和内院出发，经过圣母大学教堂、奥里尔学院、布雷齐诺斯学院和诸圣堂，最后从三号入口走进市场。',db.west,1536,4],
- ['Stone-Carving.mp4','carvings/danby',stoneChapters,'从植物园石门到奥里尔学院。莫德林门的读书人、制盘师和花枝，以及教堂门廊的麦穗石瓶均为本项目创作。',db.carving,1024,4]
+ ['Through-the-Gates.mp4','images/screen',[[0,'The Queen’s College','入前院'],[14,'University College','出北门']],'穿过 The Queen’s College 的南门，随后从 University College 的 Main Quad 走回 High Street。',db.gates,896,14],
+ ['After-Rain.mp4','images/kerb',[['Magdalen Bridge','沿桥西行'],['On the High','骑行者'],['Under the cupola','穹顶之下'],['University College','穿过门洞'],['Queen’s Lane','巷口回望'],['Carfax','钟塔表盘']].map(([en,zh],j)=>[8*j,en,zh]),'六个镜头，从 Magdalen Bridge 经学院门洞和 Queen’s Lane，走到 Carfax。',db.short,1536,8],
+ ['School-to-Market.mp4','images/schools',studies.map(([,en,zh],j)=>[j*4,en,zh]),'从 Examination Schools 出发，经过 St Mary’s、Oriel College 和 Brasenose College，再从 Avenue 3 走进 Covered Market。',db.west,1536,4],
+ ['Stone-Carving.mp4','carvings/danby',stoneChapters,'从 Danby Gate 到 Oriel College。Magdalen College 门楼上的读书人、制盘师和花枝，以及 St Mary’s 南门廊的麦穗石瓶均为原创设计。',db.carving,1024,4]
 ];
 const labels=['Route · 从东向西','Two passages · 门洞与庭院','Six views · 雨后短片','Twelve views · 街景与市场','Eight studies · 石雕机位'];
 let mode=0,idx=-1,rate=1;

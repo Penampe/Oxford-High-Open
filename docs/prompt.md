@@ -1,4 +1,4 @@
-# 从莫德林桥出发 · 牛津版创作提示词
+# 从 Magdalen Bridge 出发 · 牛津版创作提示词
 
 本项目自立项起就受 **w1379** 的 [Edinburgh Through the Lens](https://github.com/w1379/Edinburgh-Through-the-Lens) 启发。下面是牛津项目第一条指令的创作部分，改写自 w1379 公开的 [爱丁堡提示词](https://github.com/w1379/Edinburgh-Through-the-Lens/blob/main/docs/prompt.md)，另见 [B 站原帖](https://www.bilibili.com/opus/1280909438421565478)。感谢作者同意使用、修改及公开提示词，允许将改写稿随牛津项目开源并自行选择许可，要求注明来源。
 

@@ -8,7 +8,7 @@ Oxford High Open was inspired from the outset by [Edinburgh Through the Lens](ht
 
 ## Scope
 
-Copyright © 2026 Oxford High Open contributors, to the extent that rights exist and are controlled by the contributors. AI assistance was used. This is an independent interpretation of Oxford. No endorsement or rights in institutional marks, personal likenesses or third-party works are implied.
+Copyright © 2026 Oxford High Open contributors, to the extent that rights exist and are controlled by the contributors. We used 6.3 Astra for AI assistance with programming and creative work. This is an independent interpretation of Oxford. No endorsement or rights in institutional marks, personal likenesses or third-party works are implied.
 
 | Material | Licence and credit |
 | --- | --- |
@@ -29,4 +29,4 @@ Keep a visible map credit on public renders and the EA statement with the work. 
 
 > Oxford High Open · Oxford High Open contributors (2026). Original artwork and audio [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). © Environment Agency copyright and/or database right 2022. All rights reserved. [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
-[Provenance](docs/provenance.md) · [中文审查记录](docs/review-zh.md) · [Redistribution checklist](docs/release.md)
+[Provenance](docs/provenance.md) · [Rights review](docs/review-en.md) · [中文审查记录](docs/review-zh.md) · [Redistribution checklist](docs/release.md)
